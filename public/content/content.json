@@ -165,6 +165,227 @@
       "video": "semaforo.mp4"
     }
   ],
+  "comprension": [
+    {
+      "id": "animales",
+      "titulo": "Animales",
+      "emoji": "🐾",
+      "es": "es un animal",
+      "items": [
+        {
+          "word": "perro",
+          "frase": "el perro",
+          "file": "perro_7202.png"
+        },
+        {
+          "word": "gato",
+          "frase": "el gato",
+          "file": "gato_7114.png"
+        },
+        {
+          "word": "vaca",
+          "frase": "la vaca",
+          "file": "vaca_2609.png"
+        },
+        {
+          "word": "oveja",
+          "frase": "la oveja",
+          "file": "oveja_2489.png"
+        },
+        {
+          "word": "pato",
+          "frase": "el pato",
+          "file": "pato_28479.png"
+        },
+        {
+          "word": "gallina",
+          "frase": "la gallina",
+          "file": "gallina_2403.png"
+        },
+        {
+          "word": "caballo",
+          "frase": "el caballo",
+          "file": "caballo_2294.png"
+        },
+        {
+          "word": "cerdo",
+          "frase": "el cerdo",
+          "file": "cerdo_24972.png"
+        },
+        {
+          "word": "cabra",
+          "frase": "la cabra",
+          "file": "cabra_25887.png"
+        },
+        {
+          "word": "burro",
+          "frase": "el burro",
+          "file": "burro_2291.png"
+        },
+        {
+          "word": "rana",
+          "frase": "la rana",
+          "file": "rana_28473.png"
+        },
+        {
+          "word": "abeja",
+          "frase": "la abeja",
+          "file": "abeja_24823.png"
+        },
+        {
+          "word": "pez",
+          "frase": "el pez",
+          "file": "pez_2520.png"
+        }
+      ]
+    },
+    {
+      "id": "transportes",
+      "titulo": "Transportes",
+      "emoji": "🚗",
+      "es": "es un transporte",
+      "items": [
+        {
+          "word": "coche",
+          "frase": "el coche",
+          "file": "coche_2339.png"
+        },
+        {
+          "word": "tren",
+          "frase": "el tren",
+          "file": "tren_21399.png"
+        },
+        {
+          "word": "moto",
+          "frase": "la moto",
+          "file": "moto_7166.png"
+        },
+        {
+          "word": "avión",
+          "frase": "el avión",
+          "file": "avion_2264.png"
+        },
+        {
+          "word": "helicóptero",
+          "frase": "el helicóptero",
+          "file": "helicoptero_7126.png"
+        },
+        {
+          "word": "barco",
+          "frase": "el barco",
+          "file": "barco_6932.png"
+        },
+        {
+          "word": "camión",
+          "frase": "el camión",
+          "file": "camion_6956.png"
+        },
+        {
+          "word": "autobús",
+          "frase": "el autobús",
+          "file": "autobus_2262.png"
+        },
+        {
+          "word": "tractor",
+          "frase": "el tractor",
+          "file": "tractor_2600.png"
+        },
+        {
+          "word": "bicicleta",
+          "frase": "la bicicleta",
+          "file": "bicicleta_6935.png"
+        },
+        {
+          "word": "cohete",
+          "frase": "el cohete",
+          "file": "cohete_2344.png"
+        },
+        {
+          "word": "ambulancia",
+          "frase": "la ambulancia",
+          "file": "ambulancia_6899.png"
+        }
+      ]
+    },
+    {
+      "id": "comidas",
+      "titulo": "Comidas",
+      "emoji": "🍎",
+      "es": "es una comida",
+      "items": [
+        {
+          "word": "manzana",
+          "frase": "la manzana",
+          "file": "manzana_2462.png"
+        },
+        {
+          "word": "plátano",
+          "frase": "el plátano",
+          "file": "platano_2530.png"
+        },
+        {
+          "word": "pan",
+          "frase": "el pan",
+          "file": "pan_2494.png"
+        },
+        {
+          "word": "queso",
+          "frase": "el queso",
+          "file": "queso_2541.png"
+        },
+        {
+          "word": "huevo",
+          "frase": "el huevo",
+          "file": "huevo_2427.png"
+        },
+        {
+          "word": "galleta",
+          "frase": "la galleta",
+          "file": "galleta_de_chocolate_3331.png"
+        },
+        {
+          "word": "naranja",
+          "frase": "la naranja",
+          "file": "naranja_fruta_2483.png"
+        },
+        {
+          "word": "fresa",
+          "frase": "la fresa",
+          "file": "fresa_2400.png"
+        },
+        {
+          "word": "uva",
+          "frase": "la uva",
+          "file": "uva_3247.png"
+        },
+        {
+          "word": "zanahoria",
+          "frase": "la zanahoria",
+          "file": "zanahoria_2619.png"
+        },
+        {
+          "word": "pizza",
+          "frase": "la pizza",
+          "file": "pizza_2527.png"
+        },
+        {
+          "word": "helado",
+          "frase": "el helado",
+          "file": "helado_35209.png"
+        },
+        {
+          "word": "tomate",
+          "frase": "el tomate",
+          "file": "tomate_2594.png"
+        },
+        {
+          "word": "sandía",
+          "frase": "la sandía",
+          "file": "sandia_2557.png"
+        }
+      ]
+    }
+  ],
   "letters": {
     "A": {
       "facil": [
@@ -5212,6 +5433,14 @@
     "coche de carreras": {
       "id": 5070,
       "file": "coche_de_carreras_5070.png"
+    },
+    "galleta de chocolate": {
+      "id": 3331,
+      "file": "galleta_de_chocolate_3331.png"
+    },
+    "naranja fruta": {
+      "id": 2483,
+      "file": "naranja_fruta_2483.png"
     }
   }
 }

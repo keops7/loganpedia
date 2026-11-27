@@ -1156,5 +1156,76 @@
     "sí",
     "no",
     "más"
+  ],
+  "comprension": [
+    {
+      "id": "animales",
+      "titulo": "Animales",
+      "emoji": "🐾",
+      "es": "es un animal",
+      "items": [
+        "el perro",
+        "el gato",
+        "la vaca",
+        "la oveja",
+        "el pato",
+        "la gallina",
+        "el caballo",
+        "el cerdo",
+        "la cabra",
+        "el burro",
+        "la rana",
+        "la abeja",
+        "el pez"
+      ]
+    },
+    {
+      "id": "transportes",
+      "titulo": "Transportes",
+      "emoji": "🚗",
+      "es": "es un transporte",
+      "items": [
+        "el coche",
+        "el tren",
+        "la moto",
+        "el avión",
+        "el helicóptero",
+        "el barco",
+        "el camión",
+        "el autobús",
+        "el tractor",
+        "la bicicleta",
+        "el cohete",
+        "la ambulancia"
+      ]
+    },
+    {
+      "id": "comidas",
+      "titulo": "Comidas",
+      "emoji": "🍎",
+      "es": "es una comida",
+      "items": [
+        "la manzana",
+        "el plátano",
+        "el pan",
+        "el queso",
+        "el huevo",
+        {
+          "frase": "la galleta",
+          "picto": "galleta de chocolate"
+        },
+        {
+          "frase": "la naranja",
+          "picto": "naranja fruta"
+        },
+        "la fresa",
+        "la uva",
+        "la zanahoria",
+        "la pizza",
+        "el helado",
+        "el tomate",
+        "la sandía"
+      ]
+    }
   ]
 }

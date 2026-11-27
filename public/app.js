@@ -56,6 +56,9 @@
     if (target === "dobble") {
       startDobble();
     }
+    if (target === "comprension") {
+      startComprension();
+    }
   });
 
   // ---------- VOZ ----------
@@ -487,6 +490,219 @@
     dobbleRonda = 0;
     dobbleComun = null;
     renderDobble();
+  }
+
+  // ---------- COMPRENSION ----------
+  // Arrastrar cada dibujo a su carpeta (animales / transportes / comidas).
+  // Hay COMP_VISIBLES huecos; al acertar, el dibujo entra en la carpeta y en su
+  // hueco aparece otro nuevo hasta agotar la partida. Si falla, vuelve a su sitio.
+  var COMP_VISIBLES = 10;
+  var COMP_POR_CATEGORIA = 5;
+  var compObjetosEl = document.getElementById("comp-objetos");
+  var compCarpetasEl = document.getElementById("comp-carpetas");
+  var compFeedbackEl = document.getElementById("comp-feedback");
+  var compPendientes = [];
+  var compRestantes = 0;
+  var compCats = {};
+  var compPartida = 0;
+
+  function startComprension() {
+    if (!state.content) return;
+    compPartida++;
+    compCats = {};
+    compCarpetasEl.innerHTML = "";
+    var todos = [];
+    state.content.comprension.forEach(function (cat) {
+      compCats[cat.id] = cat;
+      var carpeta = document.createElement("div");
+      carpeta.className = "comp-carpeta";
+      carpeta.setAttribute("data-cat", cat.id);
+      carpeta.innerHTML =
+        '<span class="comp-carpeta-emoji" aria-hidden="true">' + cat.emoji + "</span>" +
+        '<span class="comp-carpeta-titulo">' + cat.titulo + "</span>" +
+        '<span class="comp-badge">0</span>';
+      compCarpetasEl.appendChild(carpeta);
+      shuffle(cat.items).slice(0, COMP_POR_CATEGORIA).forEach(function (it) {
+        todos.push({ word: it.word, frase: it.frase, file: it.file, cat: cat.id });
+      });
+    });
+    compPendientes = shuffle(todos);
+    compRestantes = compPendientes.length;
+    compFeedbackEl.textContent = "";
+    compObjetosEl.innerHTML = "";
+    for (var i = 0; i < COMP_VISIBLES; i++) {
+      var slot = document.createElement("div");
+      slot.className = "comp-slot";
+      compObjetosEl.appendChild(slot);
+      compRellenarHueco(slot);
+    }
+  }
+
+  function compRellenarHueco(slot) {
+    slot.innerHTML = "";
+    var item = compPendientes.shift();
+    if (!item) return;
+    var el = document.createElement("div");
+    el.className = "comp-obj entra";
+    el.setAttribute("role", "button");
+    el.setAttribute("aria-label", item.word);
+    el.innerHTML = '<img src="assets/pictos/' + item.file + '" alt=""><span>' + item.word + "</span>";
+    el.addEventListener("animationend", function () { el.classList.remove("entra"); });
+    slot.appendChild(el);
+    compArrastrable(el, item);
+  }
+
+  function compCarpetaEn(x, y) {
+    var carpetas = compCarpetasEl.querySelectorAll(".comp-carpeta");
+    for (var i = 0; i < carpetas.length; i++) {
+      var r = carpetas[i].getBoundingClientRect();
+      if (x >= r.left && x <= r.right && y >= r.top && y <= r.bottom) return carpetas[i];
+    }
+    return null;
+  }
+
+  function compMarcarEncima(carpeta) {
+    compCarpetasEl.querySelectorAll(".comp-carpeta").forEach(function (c) {
+      c.classList.toggle("encima", c === carpeta);
+    });
+  }
+
+  function compRepetirAnimacion(el, cls) {
+    el.classList.remove(cls);
+    void el.offsetWidth;
+    el.classList.add(cls);
+  }
+
+  // Touch Events + raton (no Pointer Events): en iOS, Pointer Events cancelaba
+  // los gestos largos (ver Area para papas); touchmove con preventDefault no.
+  function compArrastrable(el, item) {
+    var x0 = 0, y0 = 0, activo = false, movido = false, toqueId = null;
+
+    function inicio(x, y) {
+      if (el.classList.contains("colocado")) return;
+      activo = true;
+      movido = false;
+      x0 = x;
+      y0 = y;
+      el.classList.remove("entra");
+      el.style.transition = "none";
+      el.classList.add("arrastrando");
+    }
+    function mover(x, y) {
+      if (!activo) return;
+      var dx = x - x0, dy = y - y0;
+      if (Math.abs(dx) + Math.abs(dy) > 8) movido = true;
+      el.style.transform = "translate(" + dx + "px," + dy + "px) scale(1.12)";
+      compMarcarEncima(compCarpetaEn(x, y));
+    }
+    function fin(x, y) {
+      if (!activo) return;
+      activo = false;
+      el.classList.remove("arrastrando");
+      compMarcarEncima(null);
+      if (!movido) {
+        compVolver(el);
+        speak(item.word);
+        return;
+      }
+      var carpeta = compCarpetaEn(x, y);
+      if (carpeta && carpeta.getAttribute("data-cat") === item.cat) {
+        compAcierto(el, item, carpeta);
+      } else {
+        compVolver(el);
+        if (carpeta) {
+          compRepetirAnimacion(carpeta, "mal");
+          speak("Inténtalo otra vez");
+        }
+      }
+    }
+
+    function toque(e, id) {
+      for (var i = 0; i < e.changedTouches.length; i++) {
+        if (e.changedTouches[i].identifier === id) return e.changedTouches[i];
+      }
+      return null;
+    }
+    el.addEventListener("touchstart", function (e) {
+      if (activo) return;
+      e.preventDefault();
+      var t = e.changedTouches[0];
+      toqueId = t.identifier;
+      inicio(t.clientX, t.clientY);
+    }, { passive: false });
+    el.addEventListener("touchmove", function (e) {
+      var t = toque(e, toqueId);
+      if (!t) return;
+      e.preventDefault();
+      mover(t.clientX, t.clientY);
+    }, { passive: false });
+    el.addEventListener("touchend", function (e) {
+      var t = toque(e, toqueId);
+      if (t) fin(t.clientX, t.clientY);
+    });
+    el.addEventListener("touchcancel", function (e) {
+      var t = toque(e, toqueId);
+      if (t) fin(x0, y0);
+    });
+
+    el.addEventListener("mousedown", function (e) {
+      e.preventDefault();
+      inicio(e.clientX, e.clientY);
+      function onMove(ev) { mover(ev.clientX, ev.clientY); }
+      function onUp(ev) {
+        window.removeEventListener("mousemove", onMove);
+        window.removeEventListener("mouseup", onUp);
+        fin(ev.clientX, ev.clientY);
+      }
+      window.addEventListener("mousemove", onMove);
+      window.addEventListener("mouseup", onUp);
+    });
+  }
+
+  function compVolver(el) {
+    el.style.transition = "transform 0.4s cubic-bezier(0.3, 1.4, 0.5, 1)";
+    el.style.transform = "translate(0px, 0px) scale(1)";
+  }
+
+  function compAcierto(el, item, carpeta) {
+    var partida = compPartida;
+    el.classList.add("colocado");
+    var re = el.getBoundingClientRect();
+    var rc = carpeta.getBoundingClientRect();
+    var actual = new DOMMatrix(getComputedStyle(el).transform);
+    var dx = actual.m41 + (rc.left + rc.width / 2) - (re.left + re.width / 2);
+    var dy = actual.m42 + (rc.top + rc.height / 2) - (re.top + re.height / 2);
+    el.style.transition = "transform 0.35s ease-in, opacity 0.35s ease-in";
+    el.style.transform = "translate(" + dx + "px," + dy + "px) scale(0.2)";
+    el.style.opacity = "0";
+
+    var badge = carpeta.querySelector(".comp-badge");
+    badge.textContent = String(parseInt(badge.textContent, 10) + 1);
+    compRepetirAnimacion(carpeta, "bien");
+
+    var frase = item.frase.charAt(0).toUpperCase() + item.frase.slice(1);
+    var texto = "¡Muy bien! " + frase + " " + compCats[item.cat].es;
+    compFeedbackEl.textContent = texto;
+    speak(texto);
+
+    compRestantes--;
+    var slot = el.parentNode;
+    setTimeout(function () {
+      if (partida !== compPartida) return;
+      compRellenarHueco(slot);
+    }, 400);
+
+    if (compRestantes === 0) {
+      setTimeout(function () {
+        if (partida !== compPartida) return;
+        compFeedbackEl.textContent = "¡Lo has conseguido! 🎉";
+        speak("¡Lo has conseguido!");
+      }, 3000);
+      setTimeout(function () {
+        if (partida !== compPartida) return;
+        startComprension();
+      }, 6000);
+    }
   }
 
   // ---------- CONCEPTOS ----------

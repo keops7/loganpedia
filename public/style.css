@@ -103,6 +103,7 @@ html, body {
 .card-sonidos { background: linear-gradient(160deg, var(--rosa), var(--rosa-oscuro)); }
 .card-conceptos { background: linear-gradient(160deg, var(--teal), var(--teal-oscuro)); }
 .card-dobble { background: linear-gradient(160deg, var(--naranja), var(--naranja-oscuro)); }
+.card-comprension { background: linear-gradient(160deg, var(--morado), var(--morado-oscuro)); }
 .home-card-emoji { font-size: 64px; }
 
 .papas-secreto {
@@ -461,6 +462,143 @@ html, body {
 }
 .dobble-niveles { flex: 0 0 auto; }
 .dots.dobble-niveles .dot.active { background: var(--naranja-oscuro); }
+
+/* ---------- COMPRENSION ---------- */
+#screen-comprension { background: #F5F0FF; }
+.comp-wrap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 4px 16px 16px;
+}
+.comp-instruccion {
+  font-size: clamp(18px, 3vw, 24px);
+  font-weight: 700;
+  margin: 0;
+  text-align: center;
+  color: var(--texto);
+}
+.comp-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  justify-content: center;
+}
+.comp-objetos {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+}
+.comp-slot { aspect-ratio: 1 / 1; position: relative; }
+.comp-obj {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border: none;
+  border-radius: 20px;
+  background: white;
+  box-shadow: 0 5px 0 rgba(0,0,0,0.08);
+  padding: 8px 6px 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  font-family: var(--font);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.comp-obj img {
+  width: 100%;
+  height: 76%;
+  object-fit: contain;
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+.comp-obj span {
+  font-size: clamp(12px, 1.8vw, 16px);
+  font-weight: 700;
+  color: var(--morado-oscuro);
+  pointer-events: none;
+}
+.comp-obj.arrastrando {
+  z-index: 50;
+  cursor: grabbing;
+  box-shadow: 0 14px 24px rgba(0,0,0,0.22);
+}
+.comp-obj.entra { animation: comp-entra 0.35s ease-out; }
+@keyframes comp-entra {
+  from { transform: scale(0.3); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+.comp-carpetas {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+.comp-carpeta {
+  --c: var(--morado);
+  --c-suave: #EFE7FF;
+  position: relative;
+  flex: 1;
+  max-width: 230px;
+  min-height: 150px;
+  border-radius: 24px;
+  border: 4px dashed var(--c);
+  background: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+.comp-carpeta[data-cat="animales"] { --c: var(--verde-oscuro); --c-suave: #E6FAEC; }
+.comp-carpeta[data-cat="transportes"] { --c: var(--azul-oscuro); --c-suave: #E6F0FF; }
+.comp-carpeta[data-cat="comidas"] { --c: var(--naranja-oscuro); --c-suave: #FFF1DC; }
+.comp-carpeta.encima { transform: scale(1.07); background: var(--c-suave); border-style: solid; }
+.comp-carpeta.bien { animation: dobble-pop 0.5s ease-in-out; }
+.comp-carpeta.mal { animation: dobble-shake 0.4s ease-in-out; }
+.comp-carpeta-emoji { font-size: 44px; line-height: 1; }
+.comp-carpeta-titulo { font-weight: 800; font-size: clamp(15px, 2.2vw, 20px); color: var(--c); }
+.comp-badge {
+  position: absolute;
+  top: -12px;
+  right: -12px;
+  min-width: 34px;
+  height: 34px;
+  padding: 0 8px;
+  border-radius: 17px;
+  background: var(--c);
+  color: white;
+  font-weight: 800;
+  font-size: 17px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.comp-feedback {
+  min-height: 32px;
+  font-size: clamp(18px, 3vw, 24px);
+  font-weight: 800;
+  color: var(--verde-oscuro);
+  margin: 0;
+  text-align: center;
+}
+@media (orientation: landscape) {
+  .comp-content { flex-direction: row; align-items: center; }
+  .comp-objetos { flex: 1; grid-template-columns: repeat(5, minmax(0, 1fr)); max-width: none; }
+  .comp-carpetas { flex-direction: column; width: 24%; min-width: 150px; }
+  .comp-carpeta { max-width: none; flex: 0 0 auto; min-height: 0; height: clamp(90px, 22vh, 150px); }
+}
 
 /* ---------- CONCEPTOS ---------- */
 #screen-conceptos { background: #E9FBFB; }

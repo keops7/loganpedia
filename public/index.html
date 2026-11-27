@@ -49,6 +49,10 @@
           <span class="home-card-emoji" aria-hidden="true">🔍</span>
           <span class="home-card-label">Dobble</span>
         </button>
+        <button class="home-card card-comprension" data-go="comprension">
+          <span class="home-card-emoji" aria-hidden="true">🗂️</span>
+          <span class="home-card-label">Comprensión</span>
+        </button>
       </div>
     </div>
     <button class="papas-secreto" id="papas-secreto" data-go="papas" aria-label="Área para papás" title="Área para papás">📊</button>
@@ -200,6 +204,23 @@
       <div class="dobble-cards" id="dobble-cards"></div>
       <p class="dobble-feedback" id="dobble-feedback"></p>
       <div class="dots dobble-niveles" id="dobble-niveles"></div>
+    </div>
+  </section>
+
+  <!-- COMPRENSION -->
+  <section id="screen-comprension" class="screen">
+    <header class="topbar">
+      <button class="btn-back" data-go="home" aria-label="Volver al inicio">⟵</button>
+      <h2 class="topbar-title">Comprensión</h2>
+      <button class="btn-mute mute-toggle" aria-label="Silenciar sonido" aria-pressed="false">🔊</button>
+    </header>
+    <div class="comp-wrap">
+      <p class="comp-instruccion">Arrastra cada dibujo a su carpeta</p>
+      <div class="comp-content">
+        <div class="comp-objetos" id="comp-objetos"></div>
+        <div class="comp-carpetas" id="comp-carpetas"></div>
+      </div>
+      <p class="comp-feedback" id="comp-feedback"></p>
     </div>
   </section>
 

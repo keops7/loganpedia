@@ -19,6 +19,8 @@ OVERRIDES = {
     "querer": 5441,  # mano alcanzando algo (desear/pedir), no el de "querer" romantico
     "día": 26799,    # casa con sol (pareja visual de "noche" = casa con luna), no un calendario
     "cielo": 38270,  # cielo azul de dia con nubes, no un cielo nocturno estrellado
+    "naranja fruta": 2483,         # la fruta; "naranja" a secas da el color (mancha de pintura)
+    "galleta de chocolate": 3331,  # galleta reconocible; la de "galleta" parece una tortilla
 }
 
 session = requests.Session()
@@ -166,8 +168,32 @@ def main():
         else:
             missing.append(f"libre_bank -> {w}")
 
+    print("=== Comprension ===")
+    comprension_out = []
+    for cat in source.get("comprension", []):
+        items_out = []
+        for it in cat["items"]:
+            if isinstance(it, str):
+                it = {"frase": it}
+            frase = it["frase"]
+            partes = frase.split(" ", 1)
+            word = partes[1] if len(partes) == 2 and partes[0] in ("el", "la", "los", "las") else frase
+            entry = resolve_word(it.get("picto", word))
+            if entry:
+                items_out.append({"word": word, "frase": frase, "file": entry["file"]})
+            else:
+                missing.append(f"comprension/{cat['id']} -> {frase}")
+        comprension_out.append({
+            "id": cat["id"],
+            "titulo": cat["titulo"],
+            "emoji": cat["emoji"],
+            "es": cat["es"],
+            "items": items_out,
+        })
+
     result = {
         "sentences": sentences_out,
+        "comprension": comprension_out,
         "letters": letters_out,
         "sonidos": {"capitulos": capitulos_out},
         "conceptos": conceptos_out,
