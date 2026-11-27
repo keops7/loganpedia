@@ -236,6 +236,116 @@
           "word": "pez",
           "frase": "el pez",
           "file": "pez_2520.png"
+        },
+        {
+          "word": "león",
+          "frase": "el león",
+          "file": "leon_25187.png"
+        },
+        {
+          "word": "elefante",
+          "frase": "el elefante",
+          "file": "elefante_2372.png"
+        },
+        {
+          "word": "jirafa",
+          "frase": "la jirafa",
+          "file": "jirafa_2437.png"
+        },
+        {
+          "word": "mono",
+          "frase": "el mono",
+          "file": "mono_2477.png"
+        },
+        {
+          "word": "tigre",
+          "frase": "el tigre",
+          "file": "tigre_2590.png"
+        },
+        {
+          "word": "cebra",
+          "frase": "la cebra",
+          "file": "cebra_2324.png"
+        },
+        {
+          "word": "oso",
+          "frase": "el oso",
+          "file": "oso_2488.png"
+        },
+        {
+          "word": "conejo",
+          "frase": "el conejo",
+          "file": "conejo_2351.png"
+        },
+        {
+          "word": "ratón",
+          "frase": "el ratón",
+          "file": "raton_2546.png"
+        },
+        {
+          "word": "tortuga",
+          "frase": "la tortuga",
+          "file": "tortuga_26503.png"
+        },
+        {
+          "word": "mariposa",
+          "frase": "la mariposa",
+          "file": "mariposa_26200.png"
+        },
+        {
+          "word": "caracol",
+          "frase": "el caracol",
+          "file": "caracol_8061.png"
+        },
+        {
+          "word": "delfín",
+          "frase": "el delfín",
+          "file": "delfin_2732.png"
+        },
+        {
+          "word": "ballena",
+          "frase": "la ballena",
+          "file": "ballena_2268.png"
+        },
+        {
+          "word": "pingüino",
+          "frase": "el pingüino",
+          "file": "pinguino_3243.png"
+        },
+        {
+          "word": "búho",
+          "frase": "el búho",
+          "file": "buho_2671.png"
+        },
+        {
+          "word": "serpiente",
+          "frase": "la serpiente",
+          "file": "serpiente_2568.png"
+        },
+        {
+          "word": "cocodrilo",
+          "frase": "el cocodrilo",
+          "file": "cocodrilo_2343.png"
+        },
+        {
+          "word": "mariquita",
+          "frase": "la mariquita",
+          "file": "mariquita_2924.png"
+        },
+        {
+          "word": "loro",
+          "frase": "el loro",
+          "file": "loro_2934.png"
+        },
+        {
+          "word": "pulpo",
+          "frase": "el pulpo",
+          "file": "pulpo_3379.png"
+        },
+        {
+          "word": "cangrejo",
+          "frase": "el cangrejo",
+          "file": "cangrejo_2312.png"
         }
       ]
     },
@@ -5441,6 +5551,10 @@
     "naranja fruta": {
       "id": 2483,
       "file": "naranja_fruta_2483.png"
+    },
+    "caracol": {
+      "id": 8061,
+      "file": "caracol_8061.png"
     }
   }
 }

@@ -486,12 +486,15 @@ html, body {
   gap: 16px;
   justify-content: center;
 }
+/* 20 dibujos = 5 columnas x 4 filas. El ancho se limita por la altura disponible
+   para que las 4 filas quepan sin scroll (las celdas son cuadradas). */
 .comp-objetos {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 12px;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
   width: 100%;
-  max-width: 720px;
+  max-width: min(760px, calc((100vh - 380px) * 1.25));
+  max-width: min(760px, calc((100dvh - 380px) * 1.25));
   margin: 0 auto;
 }
 .comp-slot { aspect-ratio: 1 / 1; position: relative; }
@@ -500,10 +503,10 @@ html, body {
   width: 100%;
   height: 100%;
   border: none;
-  border-radius: 20px;
+  border-radius: 16px;
   background: white;
-  box-shadow: 0 5px 0 rgba(0,0,0,0.08);
-  padding: 8px 6px 4px;
+  box-shadow: 0 4px 0 rgba(0,0,0,0.08);
+  padding: 6px 4px 3px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -524,7 +527,10 @@ html, body {
   -webkit-user-drag: none;
 }
 .comp-obj span {
-  font-size: clamp(12px, 1.8vw, 16px);
+  font-size: clamp(11px, 1.5vw, 14px);
+  white-space: nowrap;
+  overflow: hidden;
+  max-width: 100%;
   font-weight: 700;
   color: var(--morado-oscuro);
   pointer-events: none;
@@ -550,7 +556,7 @@ html, body {
   position: relative;
   flex: 1;
   max-width: 230px;
-  min-height: 150px;
+  min-height: 130px;
   border-radius: 24px;
   border: 4px dashed var(--c);
   background: white;
@@ -595,7 +601,11 @@ html, body {
 }
 @media (orientation: landscape) {
   .comp-content { flex-direction: row; align-items: center; }
-  .comp-objetos { flex: 1; grid-template-columns: repeat(5, minmax(0, 1fr)); max-width: none; }
+  .comp-objetos {
+    flex: 1 1 auto;
+    max-width: calc((100vh - 230px) * 1.25);
+    max-width: calc((100dvh - 230px) * 1.25);
+  }
   .comp-carpetas { flex-direction: column; width: 24%; min-width: 150px; }
   .comp-carpeta { max-width: none; flex: 0 0 auto; min-height: 0; height: clamp(90px, 22vh, 150px); }
 }

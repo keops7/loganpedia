@@ -496,8 +496,8 @@
   // Arrastrar cada dibujo a su carpeta (animales / transportes / comidas).
   // Hay COMP_VISIBLES huecos; al acertar, el dibujo entra en la carpeta y en su
   // hueco aparece otro nuevo hasta agotar la partida. Si falla, vuelve a su sitio.
-  var COMP_VISIBLES = 10;
-  var COMP_POR_CATEGORIA = 5;
+  var COMP_VISIBLES = 20;
+  var COMP_POR_CATEGORIA = 8;
   var compObjetosEl = document.getElementById("comp-objetos");
   var compCarpetasEl = document.getElementById("comp-carpetas");
   var compFeedbackEl = document.getElementById("comp-feedback");
