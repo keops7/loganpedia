@@ -486,15 +486,15 @@ html, body {
   gap: 16px;
   justify-content: center;
 }
-/* 20 dibujos = 5 columnas x 4 filas. El ancho se limita por la altura disponible
-   para que las 4 filas quepan sin scroll (las celdas son cuadradas). */
+/* 8 dibujos = 4 columnas x 2 filas, con las carpetas siempre debajo. El ancho se
+   limita por la altura disponible para que todo quepa sin scroll (celdas cuadradas). */
 .comp-objetos {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 10px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
   width: 100%;
-  max-width: min(760px, calc((100vh - 380px) * 1.25));
-  max-width: min(760px, calc((100dvh - 380px) * 1.25));
+  max-width: min(760px, calc((100vh - 400px) * 2));
+  max-width: min(760px, calc((100dvh - 400px) * 2));
   margin: 0 auto;
 }
 .comp-slot { aspect-ratio: 1 / 1; position: relative; }
@@ -527,7 +527,9 @@ html, body {
   -webkit-user-drag: none;
 }
 .comp-obj span {
-  font-size: clamp(11px, 1.5vw, 14px);
+  font-size: clamp(13px, 2vw, 19px);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
   white-space: nowrap;
   overflow: hidden;
   max-width: 100%;
@@ -555,7 +557,7 @@ html, body {
   --c-suave: #EFE7FF;
   position: relative;
   flex: 1;
-  max-width: 230px;
+  max-width: 250px;
   min-height: 130px;
   border-radius: 24px;
   border: 4px dashed var(--c);
@@ -598,16 +600,6 @@ html, body {
   color: var(--verde-oscuro);
   margin: 0;
   text-align: center;
-}
-@media (orientation: landscape) {
-  .comp-content { flex-direction: row; align-items: center; }
-  .comp-objetos {
-    flex: 1 1 auto;
-    max-width: calc((100vh - 230px) * 1.25);
-    max-width: calc((100dvh - 230px) * 1.25);
-  }
-  .comp-carpetas { flex-direction: column; width: 24%; min-width: 150px; }
-  .comp-carpeta { max-width: none; flex: 0 0 auto; min-height: 0; height: clamp(90px, 22vh, 150px); }
 }
 
 /* ---------- CONCEPTOS ---------- */

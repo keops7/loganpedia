@@ -494,24 +494,22 @@
 
   // ---------- COMPRENSION ----------
   // Arrastrar cada dibujo a su carpeta (animales / transportes / comidas).
-  // Hay COMP_VISIBLES huecos; al acertar, el dibujo entra en la carpeta y en su
-  // hueco aparece otro nuevo hasta agotar la partida. Si falla, vuelve a su sitio.
-  var COMP_VISIBLES = 20;
-  var COMP_POR_CATEGORIA = 8;
+  // Rondas de COMP_POR_RONDA dibujos: al acertar, el dibujo entra en la carpeta y
+  // su hueco se queda vacio; al guardar los 8 sale una ronda nueva. Si falla, vuelve.
+  var COMP_POR_RONDA = 8;
   var compObjetosEl = document.getElementById("comp-objetos");
   var compCarpetasEl = document.getElementById("comp-carpetas");
   var compFeedbackEl = document.getElementById("comp-feedback");
-  var compPendientes = [];
   var compRestantes = 0;
   var compCats = {};
+  var compMazos = {};
   var compPartida = 0;
 
   function startComprension() {
     if (!state.content) return;
-    compPartida++;
     compCats = {};
+    compMazos = {};
     compCarpetasEl.innerHTML = "";
-    var todos = [];
     state.content.comprension.forEach(function (cat) {
       compCats[cat.id] = cat;
       var carpeta = document.createElement("div");
@@ -522,26 +520,62 @@
         '<span class="comp-carpeta-titulo">' + cat.titulo + "</span>" +
         '<span class="comp-badge">0</span>';
       compCarpetasEl.appendChild(carpeta);
-      shuffle(cat.items).slice(0, COMP_POR_CATEGORIA).forEach(function (it) {
-        todos.push({ word: it.word, frase: it.frase, file: it.file, cat: cat.id });
-      });
     });
-    compPendientes = shuffle(todos);
-    compRestantes = compPendientes.length;
+    compNuevaRonda();
+  }
+
+  // Mazos barajados por categoria (y por grupo granja/selva en animales): se van
+  // sacando sin repetir hasta agotarse, y entonces se vuelven a barajar.
+  function compSacar(clave, filtro, enRonda) {
+    if (!compMazos[clave] || !compMazos[clave].length) {
+      compMazos[clave] = shuffle(filtro());
+    }
+    var mazo = compMazos[clave];
+    for (var i = 0; i < mazo.length; i++) {
+      if (!enRonda[mazo[i].word]) return mazo.splice(i, 1)[0];
+    }
+    return mazo.shift();
+  }
+
+  function compNuevaRonda() {
+    compPartida++;
+    var cats = state.content.comprension;
+    // 8 = 3 + 3 + 2, repartidos al azar entre las tres categorias.
+    var cuantos = shuffle([3, 3, 2]);
+    var enRonda = {};
+    var ronda = [];
+    cats.forEach(function (cat, ci) {
+      var grupos = {};
+      cat.items.forEach(function (it) { if (it.grupo) grupos[it.grupo] = true; });
+      var listaGrupos = shuffle(Object.keys(grupos));
+      for (var k = 0; k < cuantos[ci]; k++) {
+        var it;
+        if (listaGrupos.length) {
+          // Animales: alternar granja/selva para que salgan mitad y mitad.
+          var g = listaGrupos[k % listaGrupos.length];
+          it = compSacar(cat.id + ":" + g, function () {
+            return cat.items.filter(function (x) { return x.grupo === g; });
+          }, enRonda);
+        } else {
+          it = compSacar(cat.id, function () { return cat.items; }, enRonda);
+        }
+        enRonda[it.word] = true;
+        ronda.push({ word: it.word, frase: it.frase, file: it.file, cat: cat.id });
+      }
+    });
+    ronda = shuffle(ronda);
+    compRestantes = ronda.length;
     compFeedbackEl.textContent = "";
     compObjetosEl.innerHTML = "";
-    for (var i = 0; i < COMP_VISIBLES; i++) {
+    ronda.forEach(function (item) {
       var slot = document.createElement("div");
       slot.className = "comp-slot";
       compObjetosEl.appendChild(slot);
-      compRellenarHueco(slot);
-    }
+      compPonerDibujo(slot, item);
+    });
   }
 
-  function compRellenarHueco(slot) {
-    slot.innerHTML = "";
-    var item = compPendientes.shift();
-    if (!item) return;
+  function compPonerDibujo(slot, item) {
     var el = document.createElement("div");
     el.className = "comp-obj entra";
     el.setAttribute("role", "button");
@@ -689,7 +723,7 @@
     var slot = el.parentNode;
     setTimeout(function () {
       if (partida !== compPartida) return;
-      compRellenarHueco(slot);
+      slot.innerHTML = "";
     }, 400);
 
     if (compRestantes === 0) {
@@ -697,11 +731,11 @@
         if (partida !== compPartida) return;
         compFeedbackEl.textContent = "¡Lo has conseguido! 🎉";
         speak("¡Lo has conseguido!");
-      }, 3000);
+      }, 2800);
       setTimeout(function () {
         if (partida !== compPartida) return;
-        startComprension();
-      }, 6000);
+        compNuevaRonda();
+      }, 5000);
     }
   }
 

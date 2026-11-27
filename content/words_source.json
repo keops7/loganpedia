@@ -1164,41 +1164,110 @@
       "emoji": "🐾",
       "es": "es un animal",
       "items": [
-        "el perro",
-        "el gato",
-        "la vaca",
-        "la oveja",
-        "el pato",
-        "la gallina",
-        "el caballo",
-        "el cerdo",
-        "la cabra",
-        "el burro",
-        "la rana",
-        "la abeja",
-        "el pez",
-        "el león",
-        "el elefante",
-        "la jirafa",
-        "el mono",
-        "el tigre",
-        "la cebra",
-        "el oso",
-        "el conejo",
-        "el ratón",
-        "la tortuga",
-        "la mariposa",
-        "el caracol",
-        "el delfín",
-        "la ballena",
-        "el pingüino",
-        "el búho",
-        "la serpiente",
-        "el cocodrilo",
-        "la mariquita",
-        "el loro",
-        "el pulpo",
-        "el cangrejo"
+        {
+          "frase": "el perro",
+          "grupo": "granja"
+        },
+        {
+          "frase": "el gato",
+          "grupo": "granja"
+        },
+        {
+          "frase": "la vaca",
+          "grupo": "granja"
+        },
+        {
+          "frase": "la oveja",
+          "grupo": "granja"
+        },
+        {
+          "frase": "el pato",
+          "grupo": "granja"
+        },
+        {
+          "frase": "la gallina",
+          "grupo": "granja"
+        },
+        {
+          "frase": "el caballo",
+          "grupo": "granja"
+        },
+        {
+          "frase": "el cerdo",
+          "grupo": "granja"
+        },
+        {
+          "frase": "la cabra",
+          "grupo": "granja"
+        },
+        {
+          "frase": "el burro",
+          "grupo": "granja"
+        },
+        {
+          "frase": "el conejo",
+          "grupo": "granja"
+        },
+        {
+          "frase": "el gallo",
+          "grupo": "granja"
+        },
+        {
+          "frase": "el pavo",
+          "grupo": "granja"
+        },
+        {
+          "frase": "el león",
+          "grupo": "selva"
+        },
+        {
+          "frase": "el elefante",
+          "grupo": "selva"
+        },
+        {
+          "frase": "la jirafa",
+          "grupo": "selva"
+        },
+        {
+          "frase": "el mono",
+          "grupo": "selva"
+        },
+        {
+          "frase": "el tigre",
+          "grupo": "selva"
+        },
+        {
+          "frase": "la cebra",
+          "grupo": "selva"
+        },
+        {
+          "frase": "el cocodrilo",
+          "grupo": "selva"
+        },
+        {
+          "frase": "la serpiente",
+          "grupo": "selva"
+        },
+        {
+          "frase": "el loro",
+          "grupo": "selva"
+        },
+        {
+          "frase": "el hipopótamo",
+          "grupo": "selva"
+        },
+        {
+          "frase": "el gorila",
+          "grupo": "selva"
+        },
+        {
+          "frase": "el rinoceronte",
+          "grupo": "selva"
+        },
+        {
+          "frase": "el tucán",
+          "grupo": "selva"
+        }
       ]
     },
     {

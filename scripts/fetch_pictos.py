@@ -180,7 +180,10 @@ def main():
             word = partes[1] if len(partes) == 2 and partes[0] in ("el", "la", "los", "las") else frase
             entry = resolve_word(it.get("picto", word))
             if entry:
-                items_out.append({"word": word, "frase": frase, "file": entry["file"]})
+                out = {"word": word, "frase": frase, "file": entry["file"]}
+                if it.get("grupo"):
+                    out["grupo"] = it["grupo"]
+                items_out.append(out)
             else:
                 missing.append(f"comprension/{cat['id']} -> {frase}")
         comprension_out.append({
