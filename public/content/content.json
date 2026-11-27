@@ -327,6 +327,96 @@
           "frase": "el tucán",
           "file": "tucan_8711.png",
           "grupo": "selva"
+        },
+        {
+          "word": "pez",
+          "frase": "el pez",
+          "file": "pez_2520.png",
+          "grupo": "mar"
+        },
+        {
+          "word": "delfín",
+          "frase": "el delfín",
+          "file": "delfin_2732.png",
+          "grupo": "mar"
+        },
+        {
+          "word": "ballena",
+          "frase": "la ballena",
+          "file": "ballena_2268.png",
+          "grupo": "mar"
+        },
+        {
+          "word": "pulpo",
+          "frase": "el pulpo",
+          "file": "pulpo_3379.png",
+          "grupo": "mar"
+        },
+        {
+          "word": "cangrejo",
+          "frase": "el cangrejo",
+          "file": "cangrejo_2312.png",
+          "grupo": "mar"
+        },
+        {
+          "word": "tortuga",
+          "frase": "la tortuga",
+          "file": "tortuga_26503.png",
+          "grupo": "mar"
+        },
+        {
+          "word": "tiburón",
+          "frase": "el tiburón",
+          "file": "tiburon_2589.png",
+          "grupo": "mar"
+        },
+        {
+          "word": "foca",
+          "frase": "la foca",
+          "file": "foca_2397.png",
+          "grupo": "mar"
+        },
+        {
+          "word": "estrella de mar",
+          "frase": "la estrella de mar",
+          "file": "estrella_de_mar_3310.png",
+          "grupo": "mar"
+        },
+        {
+          "word": "pájaro",
+          "frase": "el pájaro",
+          "file": "pajaro_2490.png",
+          "grupo": "aves"
+        },
+        {
+          "word": "pingüino",
+          "frase": "el pingüino",
+          "file": "pinguino_3243.png",
+          "grupo": "aves"
+        },
+        {
+          "word": "búho",
+          "frase": "el búho",
+          "file": "buho_2671.png",
+          "grupo": "aves"
+        },
+        {
+          "word": "águila",
+          "frase": "el águila",
+          "file": "aguila_2638.png",
+          "grupo": "aves"
+        },
+        {
+          "word": "paloma",
+          "frase": "la paloma",
+          "file": "paloma_2493.png",
+          "grupo": "aves"
+        },
+        {
+          "word": "flamenco",
+          "frase": "el flamenco",
+          "file": "flamenco_3316.png",
+          "grupo": "aves"
         }
       ]
     },
@@ -5544,6 +5634,22 @@
     "pavo": {
       "id": 2509,
       "file": "pavo_2509.png"
+    },
+    "tiburón": {
+      "id": 2589,
+      "file": "tiburon_2589.png"
+    },
+    "estrella de mar": {
+      "id": 3310,
+      "file": "estrella_de_mar_3310.png"
+    },
+    "águila": {
+      "id": 2638,
+      "file": "aguila_2638.png"
+    },
+    "flamenco": {
+      "id": 3316,
+      "file": "flamenco_3316.png"
     }
   }
 }

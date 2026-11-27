@@ -1,4 +1,4 @@
-var CACHE_NAME = "loganpedia-v32";
+var CACHE_NAME = "loganpedia-v33";
 var CORE_ASSETS = [
   "./",
   "index.html",

@@ -1267,6 +1267,66 @@
         {
           "frase": "el tucán",
           "grupo": "selva"
+        },
+        {
+          "frase": "el pez",
+          "grupo": "mar"
+        },
+        {
+          "frase": "el delfín",
+          "grupo": "mar"
+        },
+        {
+          "frase": "la ballena",
+          "grupo": "mar"
+        },
+        {
+          "frase": "el pulpo",
+          "grupo": "mar"
+        },
+        {
+          "frase": "el cangrejo",
+          "grupo": "mar"
+        },
+        {
+          "frase": "la tortuga",
+          "grupo": "mar"
+        },
+        {
+          "frase": "el tiburón",
+          "grupo": "mar"
+        },
+        {
+          "frase": "la foca",
+          "grupo": "mar"
+        },
+        {
+          "frase": "la estrella de mar",
+          "grupo": "mar"
+        },
+        {
+          "frase": "el pájaro",
+          "grupo": "aves"
+        },
+        {
+          "frase": "el pingüino",
+          "grupo": "aves"
+        },
+        {
+          "frase": "el búho",
+          "grupo": "aves"
+        },
+        {
+          "frase": "el águila",
+          "grupo": "aves"
+        },
+        {
+          "frase": "la paloma",
+          "grupo": "aves"
+        },
+        {
+          "frase": "el flamenco",
+          "grupo": "aves"
         }
       ]
     },

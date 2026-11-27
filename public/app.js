@@ -504,6 +504,7 @@
   var compCats = {};
   var compMazos = {};
   var compPartida = 0;
+  var compUltimaRonda = {};
 
   function startComprension() {
     if (!state.content) return;
@@ -530,11 +531,15 @@
     if (!compMazos[clave] || !compMazos[clave].length) {
       compMazos[clave] = shuffle(filtro());
     }
-    var mazo = compMazos[clave];
-    for (var i = 0; i < mazo.length; i++) {
-      if (!enRonda[mazo[i].word]) return mazo.splice(i, 1)[0];
+    for (var intento = 0; intento < 2; intento++) {
+      var mazo = compMazos[clave];
+      for (var i = 0; i < mazo.length; i++) {
+        if (!enRonda[mazo[i].word]) return mazo.splice(i, 1)[0];
+      }
+      // Lo que queda del mazo ya esta en esta ronda o en la anterior: rebarajar.
+      compMazos[clave] = shuffle(filtro());
     }
-    return mazo.shift();
+    return compMazos[clave].shift();
   }
 
   function compNuevaRonda() {
@@ -542,7 +547,10 @@
     var cats = state.content.comprension;
     // 8 = 3 + 3 + 2, repartidos al azar entre las tres categorias.
     var cuantos = shuffle([3, 3, 2]);
+    // Se evitan tambien los de la ronda anterior: al rebarajar un mazo pequeno
+    // (aves = 6) podia repetirse un dibujo en dos rondas seguidas.
     var enRonda = {};
+    Object.keys(compUltimaRonda).forEach(function (w) { enRonda[w] = true; });
     var ronda = [];
     cats.forEach(function (cat, ci) {
       var grupos = {};
@@ -563,6 +571,8 @@
         ronda.push({ word: it.word, frase: it.frase, file: it.file, cat: cat.id });
       }
     });
+    compUltimaRonda = {};
+    ronda.forEach(function (it) { compUltimaRonda[it.word] = true; });
     ronda = shuffle(ronda);
     compRestantes = ronda.length;
     compFeedbackEl.textContent = "";
