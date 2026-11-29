@@ -914,6 +914,208 @@
         "orden": "lo que sirve para ver mejor",
         "ok": "Las gafas sirven para ver mejor"
       }
+    ],
+    "parejas": [
+      {
+        "cosa": {
+          "word": "hueso",
+          "frase": "el hueso",
+          "file": "hueso_2972.png"
+        },
+        "pareja": {
+          "word": "perro",
+          "frase": "el perro",
+          "file": "perro_7202.png"
+        },
+        "rel": "El perro come el hueso",
+        "grupo": "animal"
+      },
+      {
+        "cosa": {
+          "word": "paraguas",
+          "frase": "el paraguas",
+          "file": "paraguas_2500.png"
+        },
+        "pareja": {
+          "word": "lluvia",
+          "frase": "la lluvia",
+          "file": "lluvia_7148.png"
+        },
+        "rel": "El paraguas es para la lluvia"
+      },
+      {
+        "cosa": {
+          "word": "pez",
+          "frase": "el pez",
+          "file": "pez_2520.png"
+        },
+        "pareja": {
+          "word": "mar",
+          "frase": "el mar",
+          "file": "mar_2925.png"
+        },
+        "rel": "El pez vive en el mar"
+      },
+      {
+        "cosa": {
+          "word": "zapato",
+          "frase": "el zapato",
+          "file": "zapato_32923.png"
+        },
+        "pareja": {
+          "word": "pie",
+          "frase": "el pie",
+          "file": "pie_25327.png"
+        },
+        "rel": "El zapato va en el pie"
+      },
+      {
+        "cosa": {
+          "word": "cuchara",
+          "frase": "la cuchara",
+          "file": "cuchara_2362.png"
+        },
+        "pareja": {
+          "word": "sopa",
+          "frase": "la sopa",
+          "file": "sopa_2573.png"
+        },
+        "rel": "La sopa se come con la cuchara"
+      },
+      {
+        "cosa": {
+          "word": "llave",
+          "frase": "la llave",
+          "file": "llave_8153.png"
+        },
+        "pareja": {
+          "word": "puerta",
+          "frase": "la puerta",
+          "file": "puerta_3244.png"
+        },
+        "rel": "La llave abre la puerta"
+      },
+      {
+        "cosa": {
+          "word": "zanahoria",
+          "frase": "la zanahoria",
+          "file": "zanahoria_2619.png"
+        },
+        "pareja": {
+          "word": "conejo",
+          "frase": "el conejo",
+          "file": "conejo_2351.png"
+        },
+        "rel": "El conejo come zanahoria",
+        "grupo": "animal"
+      },
+      {
+        "cosa": {
+          "word": "leche",
+          "frase": "la leche",
+          "file": "leche_2445.png"
+        },
+        "pareja": {
+          "word": "gato",
+          "frase": "el gato",
+          "file": "gato_7114.png"
+        },
+        "rel": "El gato bebe leche",
+        "grupo": "animal"
+      },
+      {
+        "cosa": {
+          "word": "almohada",
+          "frase": "la almohada",
+          "file": "almohada_2250.png"
+        },
+        "pareja": {
+          "word": "cama",
+          "frase": "la cama",
+          "file": "cama_25900.png"
+        },
+        "rel": "La almohada va en la cama"
+      },
+      {
+        "cosa": {
+          "word": "biberón",
+          "frase": "el biberón",
+          "file": "biberon_4577.png"
+        },
+        "pareja": {
+          "word": "bebé",
+          "frase": "el bebé",
+          "file": "bebe_6060.png"
+        },
+        "rel": "El bebé bebe el biberón"
+      },
+      {
+        "cosa": {
+          "word": "cepillo de dientes",
+          "frase": "el cepillo de dientes",
+          "file": "cepillo_de_dientes_2694.png"
+        },
+        "pareja": {
+          "word": "dientes",
+          "frase": "los dientes",
+          "file": "dientes_2663.png"
+        },
+        "rel": "El cepillo limpia los dientes"
+      },
+      {
+        "cosa": {
+          "word": "abeja",
+          "frase": "la abeja",
+          "file": "abeja_24823.png"
+        },
+        "pareja": {
+          "word": "flor",
+          "frase": "la flor",
+          "file": "flor_7104.png"
+        },
+        "rel": "La abeja va a la flor"
+      },
+      {
+        "cosa": {
+          "word": "huevo",
+          "frase": "el huevo",
+          "file": "huevo_2427.png"
+        },
+        "pareja": {
+          "word": "gallina",
+          "frase": "la gallina",
+          "file": "gallina_2403.png"
+        },
+        "rel": "La gallina pone huevos",
+        "grupo": "animal"
+      },
+      {
+        "cosa": {
+          "word": "plátano",
+          "frase": "el plátano",
+          "file": "platano_2530.png"
+        },
+        "pareja": {
+          "word": "mono",
+          "frase": "el mono",
+          "file": "mono_2477.png"
+        },
+        "rel": "El mono come plátanos",
+        "grupo": "animal"
+      },
+      {
+        "cosa": {
+          "word": "guante",
+          "frase": "el guante",
+          "file": "guante_8353.png"
+        },
+        "pareja": {
+          "word": "mano",
+          "frase": "la mano",
+          "file": "mano_2928.png"
+        },
+        "rel": "El guante va en la mano"
+      }
     ]
   },
   "letters": {
@@ -6007,6 +6209,18 @@
     "móvil": {
       "id": 25269,
       "file": "movil_25269.png"
+    },
+    "mar": {
+      "id": 2925,
+      "file": "mar_2925.png"
+    },
+    "pie": {
+      "id": 25327,
+      "file": "pie_25327.png"
+    },
+    "dientes": {
+      "id": 2663,
+      "file": "dientes_2663.png"
     }
   }
 }

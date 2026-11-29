@@ -779,6 +779,38 @@ html, body {
 .eh-zona > .eh-puesto { width: min(90%, 90px); max-height: 100%; }
 .eh-salida { width: min(30vw, 130px); aspect-ratio: 1 / 1; flex: 0 0 auto; }
 
+/* "Parejas": dianas (abajo) donde se lleva cada cosa */
+.eh-fila-parejas { gap: 14px; }
+.eh-diana {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  border-radius: 20px;
+  background: white;
+  border: 4px dashed var(--coral);
+  padding: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+.eh-diana img { width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
+.eh-diana.encima { transform: scale(1.07); background: #FFE6DA; border-style: solid; }
+.eh-diana.hecha { border: 4px solid var(--verde-oscuro); background: #E6FAEC; }
+.eh-diana.bien { animation: dobble-pop 0.5s ease-in-out; }
+.eh-diana.mal { animation: dobble-shake 0.4s ease-in-out; }
+.eh-diana > .eh-diana-mini {
+  position: absolute;
+  right: -10px;
+  bottom: -10px;
+  width: 48%;
+  height: 48%;
+  padding: 4px;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.18);
+}
+.eh-diana-mini.entra { animation: comp-entra 0.35s ease-out; }
+
 /* Celebracion breve al acertar */
 .eh-fiesta { position: absolute; left: 50%; top: 45%; width: 0; height: 0; pointer-events: none; z-index: 60; }
 .eh-fiesta span {

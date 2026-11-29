@@ -109,6 +109,9 @@ Juegos:
 4. **¿Para qué sirve?** — la orden no nombra el objeto: *"Mete lo que sirve para beber"*, *"lo que nos
    ponemos en los pies"*, *"lo que sirve para dormir"*. 3-4 opciones; los niveles 1-2 usan solo los objetos
    más fáciles (campo `"facil"`), el 3 todos.
+5. **Parejas** — arriba las cosas, abajo sus parejas: *"Lleva el hueso a su pareja"* → perro. Al acertar se
+   dice la relación (*"El perro come el hueso"*). Nivel 1: 2 parejas · 2: 3 · 3: 4. Máximo 2 parejas de
+   "animal + comida" por ronda para que no haya dudas (el hueso también lo podría querer el gato).
 
 El contenido de cada juego está en la sección `escucha` de `content/words_source.json` (con artículo:
 `"el perro"`), y `scripts/fetch_pictos.py` le añade los pictogramas.

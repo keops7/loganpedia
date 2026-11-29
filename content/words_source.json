@@ -1531,6 +1531,91 @@
         "orden": "lo que sirve para ver mejor",
         "ok": "Las gafas sirven para ver mejor"
       }
+    ],
+    "parejas": [
+      {
+        "cosa": "el hueso",
+        "pareja": "el perro",
+        "rel": "El perro come el hueso",
+        "grupo": "animal"
+      },
+      {
+        "cosa": "el paraguas",
+        "pareja": "la lluvia",
+        "rel": "El paraguas es para la lluvia"
+      },
+      {
+        "cosa": "el pez",
+        "pareja": "el mar",
+        "rel": "El pez vive en el mar"
+      },
+      {
+        "cosa": "el zapato",
+        "pareja": "el pie",
+        "rel": "El zapato va en el pie"
+      },
+      {
+        "cosa": "la cuchara",
+        "pareja": "la sopa",
+        "rel": "La sopa se come con la cuchara"
+      },
+      {
+        "cosa": "la llave",
+        "pareja": "la puerta",
+        "rel": "La llave abre la puerta"
+      },
+      {
+        "cosa": "la zanahoria",
+        "pareja": "el conejo",
+        "rel": "El conejo come zanahoria",
+        "grupo": "animal"
+      },
+      {
+        "cosa": "la leche",
+        "pareja": "el gato",
+        "rel": "El gato bebe leche",
+        "grupo": "animal"
+      },
+      {
+        "cosa": "la almohada",
+        "pareja": "la cama",
+        "rel": "La almohada va en la cama"
+      },
+      {
+        "cosa": "el biberón",
+        "pareja": "el bebé",
+        "rel": "El bebé bebe el biberón"
+      },
+      {
+        "cosa": "el cepillo de dientes",
+        "pareja": {
+          "frase": "los dientes",
+          "picto": "dientes"
+        },
+        "rel": "El cepillo limpia los dientes"
+      },
+      {
+        "cosa": "la abeja",
+        "pareja": "la flor",
+        "rel": "La abeja va a la flor"
+      },
+      {
+        "cosa": "el huevo",
+        "pareja": "la gallina",
+        "rel": "La gallina pone huevos",
+        "grupo": "animal"
+      },
+      {
+        "cosa": "el plátano",
+        "pareja": "el mono",
+        "rel": "El mono come plátanos",
+        "grupo": "animal"
+      },
+      {
+        "cosa": "el guante",
+        "pareja": "la mano",
+        "rel": "El guante va en la mano"
+      }
     ]
   }
 }

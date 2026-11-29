@@ -21,6 +21,7 @@ OVERRIDES = {
     "cielo": 38270,  # cielo azul de dia con nubes, no un cielo nocturno estrellado
     "naranja fruta": 2483,         # la fruta; "naranja" a secas da el color (mancha de pintura)
     "galleta de chocolate": 3331,  # galleta reconocible; la de "galleta" parece una tortilla
+    "dientes": 2663,               # boca abierta con dientes; "diente" es una muela con raices
     "móvil": 25269,                # smartphone; el primero que sale es un movil de tapa antiguo
 }
 

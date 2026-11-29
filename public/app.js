@@ -795,6 +795,7 @@
     { id: "donde", titulo: "¿Dónde lo pongo?", emoji: "🛏️", niveles: 3, ronda: dondeRonda },
     { id: "cual", titulo: "¿Cuál es?", emoji: "🎨", niveles: 4, ronda: cualRonda },
     { id: "sirve", titulo: "¿Para qué sirve?", emoji: "🥄", niveles: 3, ronda: sirveRonda },
+    { id: "parejas", titulo: "Parejas", emoji: "🧩", niveles: 3, ronda: parejasRonda },
   ];
 
   var ehCardsEl = document.getElementById("escucha-cards");
@@ -985,6 +986,28 @@
     playSound("acierto.mp3");
     speak("¡Bien!");
     ehEsperar("¡Bien!");
+  }
+
+  // Paso intermedio correcto (Parejas): sonido, frase de la relacion y, cuando
+  // termina de decirla, la siguiente orden. No cuenta para subir de nivel (eso
+  // lo hace la ronda completa).
+  function ehPaso(frase, siguienteOrden) {
+    eh.bloqueado = true;
+    clearTimeout(eh.timer);
+    registrarJuego(eh.juego.id, true);
+    eh.fallosSeguidos = 0;
+    var texto = "¡Muy bien! " + frase;
+    ehFeedbackEl.textContent = texto;
+    playSound("acierto.mp3");
+    var p = eh.partida;
+    setTimeout(function () { if (p === eh.partida) speak(texto); }, 650);
+    setTimeout(function () {
+      if (p !== eh.partida) return;
+      eh.bloqueado = false;
+      eh.fallosOrden = 0;
+      ehFeedbackEl.textContent = "";
+      ehOrden(siguienteOrden);
+    }, 1400 + texto.length * 75);
   }
 
   // Fallo: sin penalizacion. El dibujo ya ha vuelto a su sitio; se repite la
@@ -1389,6 +1412,99 @@
     var otros = shuffle(pool.filter(function (x) { return x.word !== objetivo.word; })).slice(0, SIRVE_N[nivel] - 1);
     var items = shuffle([objetivo].concat(otros));
     ehRondaCaja(items, objetivo, "Mete " + objetivo.orden, objetivo.ok);
+  }
+
+  // ----- Juego 5: "Parejas" -----
+  // Arriba las cosas, abajo sus parejas (sin nombres). La voz nombra una cosa
+  // ("Lleva el hueso a su pareja") y hay que llevarla a la que le corresponde;
+  // al acertar se dice la relacion ("El perro come el hueso").
+  // Nivel 1: 2 parejas · Nivel 2: 3 · Nivel 3: 4.
+  var PAREJAS_N = [2, 3, 4];
+  // Como mucho 2 parejas de "animal que come algo" por ronda: con mas, el hueso
+  // podria ir tambien al gato, la zanahoria a la gallina...
+  var PAREJAS_MAX_ANIMALES = 2;
+  function parejasRonda(nivel) {
+    var n = PAREJAS_N[nivel];
+    var lista = state.content.escucha.parejas;
+    var claveDe = function (x) { return x.cosa.word; };
+    var animales = 0;
+    var elegidas = ehSacar("parejas", lista, n, claveDe).filter(function (x) {
+      return x.grupo !== "animal" || ++animales <= PAREJAS_MAX_ANIMALES;
+    });
+    shuffle(lista).forEach(function (x) {
+      if (elegidas.length < n && x.grupo !== "animal" && elegidas.indexOf(x) < 0) elegidas.push(x);
+    });
+    var cola = shuffle(elegidas);
+    var elsCosa = {};
+    var dianas = [];
+
+    var filaCosas = document.createElement("div");
+    filaCosas.className = "eh-fila";
+    filaCosas.style.setProperty("--n", n);
+    var filaParejas = document.createElement("div");
+    filaParejas.className = "eh-fila eh-fila-parejas";
+    filaParejas.style.setProperty("--n", n);
+
+    shuffle(elegidas).forEach(function (par) {
+      var diana = document.createElement("div");
+      diana.className = "eh-diana";
+      diana.innerHTML = '<img src="assets/pictos/' + par.pareja.file + '" alt="">';
+      diana.par = par;
+      dianas.push(diana);
+      filaParejas.appendChild(diana);
+    });
+    function dianaEn(x, y) {
+      for (var i = 0; i < dianas.length; i++) {
+        if (!dianas[i].classList.contains("hecha") && puntoDentro(dianas[i], x, y)) return dianas[i];
+      }
+      return null;
+    }
+
+    shuffle(elegidas).forEach(function (par) {
+      var slot = document.createElement("div");
+      slot.className = "eh-slot";
+      var el = ehDibujo(par.cosa);
+      elsCosa[claveDe(par)] = el;
+      slot.appendChild(el);
+      filaCosas.appendChild(slot);
+      hacerArrastrable(el, {
+        puede: function () { return !eh.bloqueado; },
+        zonaEn: dianaEn,
+        marcar: function (z) { dianas.forEach(function (d) { d.classList.toggle("encima", d === z); }); },
+        tap: function () { compRepetirAnimacion(el, "toque"); },
+        soltar: function (z) {
+          if (!z) { volverASuSitio(el); return; }
+          // Solo vale la cosa que ha dicho la voz, y en su pareja.
+          if (par !== cola[0] || z.par !== par) {
+            volverASuSitio(el);
+            compRepetirAnimacion(z, "mal");
+            ehFallo();
+            return;
+          }
+          el.classList.add("colocado");
+          encogerHacia(el, z);
+          setTimeout(function () {
+            z.classList.add("hecha");
+            var mini = document.createElement("img");
+            mini.className = "eh-diana-mini entra";
+            mini.src = "assets/pictos/" + par.cosa.file;
+            mini.alt = "";
+            z.appendChild(mini);
+          }, 250);
+          compRepetirAnimacion(z, "bien");
+          cola.shift();
+          if (cola.length) ehPaso(par.rel, "Lleva " + cola[0].cosa.frase + " a su pareja");
+          else ehAcierto(par.rel);
+        },
+      });
+    });
+
+    eh.ayuda = function () {
+      if (cola.length) compRepetirAnimacion(elsCosa[claveDe(cola[0])], "pista");
+    };
+    ehStageEl.appendChild(filaCosas);
+    ehStageEl.appendChild(filaParejas);
+    ehOrden("Lleva " + cola[0].cosa.frase + " a su pareja");
   }
 
   buildEscuchaMenu();
