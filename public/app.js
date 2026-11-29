@@ -796,6 +796,7 @@
     { id: "cual", titulo: "¿Cuál es?", emoji: "🎨", niveles: 4, ronda: cualRonda },
     { id: "sirve", titulo: "¿Para qué sirve?", emoji: "🥄", niveles: 3, ronda: sirveRonda },
     { id: "parejas", titulo: "Parejas", emoji: "🧩", niveles: 3, ronda: parejasRonda },
+    { id: "quien", titulo: "¿Quién lo hace?", emoji: "🙋", niveles: 2, ronda: quienRonda },
   ];
 
   var ehCardsEl = document.getElementById("escucha-cards");
@@ -1035,7 +1036,7 @@
     } else {
       el.innerHTML = '<img src="assets/pictos/' + it.file + '" alt="">';
     }
-    el.addEventListener("animationend", function () { el.classList.remove("entra", "pista", "toque"); });
+    el.addEventListener("animationend", function () { el.classList.remove("entra", "pista", "toque", "mal"); });
     return el;
   }
 
@@ -1505,6 +1506,82 @@
     ehStageEl.appendChild(filaCosas);
     ehStageEl.appendChild(filaParejas);
     ehOrden("Lleva " + cola[0].cosa.frase + " a su pareja");
+  }
+
+  // ----- Juego 6: "¿Quien lo hace?" -----
+  // La voz pregunta "¿Quién bebe agua?" y hay que tocar (o arrastrar a la
+  // pantalla) al personaje correcto. Los otros personajes de cada pregunta estan
+  // elegidos a mano para que NO puedan hacer esa accion (el coche no bebe agua):
+  // asi la respuesta se deduce entendiendo la pregunta, no recordando el video.
+  // Al acertar se ve el video de "Frases simples" con la frase completa.
+  // Nivel 1: 3 personajes · Nivel 2: 4.
+  var QUIEN_N = [3, 4];
+  function quienRonda(nivel) {
+    var datos = state.content.escucha.quien;
+    var porFrase = {};
+    datos.personajes.forEach(function (x) { porFrase[x.frase] = x; });
+    var pregunta = ehSacar("quien", datos.preguntas, 1, function (q) { return q.video; })[0];
+    var otros = shuffle(pregunta.otros).slice(0, QUIEN_N[nivel] - 1).map(function (f) { return porFrase[f]; });
+    var opciones = shuffle([pregunta.sujeto].concat(otros));
+    var frase = capitalizar(pregunta.sujeto.frase) + " " + pregunta.accion;
+    var els = [];
+
+    var pantalla = document.createElement("div");
+    pantalla.className = "eh-pantalla";
+    pantalla.innerHTML = '<span class="eh-pantalla-icono" aria-hidden="true">❓</span>';
+
+    var fila = document.createElement("div");
+    fila.className = "eh-fila";
+    fila.style.setProperty("--n", opciones.length);
+
+    function elegir(el, it) {
+      if (eh.bloqueado) return;
+      if (it !== pregunta.sujeto) {
+        volverASuSitio(el);
+        compRepetirAnimacion(el, "mal");
+        ehFallo();
+        return;
+      }
+      el.classList.add("colocado");
+      encogerHacia(el, pantalla);
+      var video = document.createElement("video");
+      video.muted = true;
+      video.loop = true;
+      video.autoplay = true;
+      video.setAttribute("playsinline", "");
+      video.setAttribute("muted", "");
+      video.src = "assets/videos/" + pregunta.video;
+      pantalla.innerHTML = "";
+      pantalla.appendChild(video);
+      pantalla.classList.add("con-video");
+      video.play().catch(function () {});
+      ehAcierto(frase);
+    }
+
+    opciones.forEach(function (it) {
+      var slot = document.createElement("div");
+      slot.className = "eh-slot";
+      var el = ehDibujo(it);
+      els.push(el);
+      slot.appendChild(el);
+      fila.appendChild(slot);
+      hacerArrastrable(el, {
+        puede: function () { return !eh.bloqueado; },
+        zonaEn: function (x, y) { return puntoDentro(pantalla, x, y) ? pantalla : null; },
+        marcar: function (z) { pantalla.classList.toggle("encima", !!z); },
+        // Aqui tocar = elegir (tocar o arrastrar a la pantalla, lo que le salga).
+        tap: function () { elegir(el, it); },
+        soltar: function (z) {
+          if (!z) { volverASuSitio(el); return; }
+          elegir(el, it);
+        },
+      });
+    });
+
+    eh.ayuda = function () { compRepetirAnimacion(els[opciones.indexOf(pregunta.sujeto)], "pista"); };
+    ehStageEl.appendChild(pantalla);
+    ehStageEl.appendChild(fila);
+    ehOrden("¿Quién " + pregunta.accion + "?");
   }
 
   buildEscuchaMenu();

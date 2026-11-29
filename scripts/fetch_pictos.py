@@ -22,6 +22,8 @@ OVERRIDES = {
     "naranja fruta": 2483,         # la fruta; "naranja" a secas da el color (mancha de pintura)
     "galleta de chocolate": 3331,  # galleta reconocible; la de "galleta" parece una tortilla
     "dientes": 2663,               # boca abierta con dientes; "diente" es una muela con raices
+    "bombero": 2664,               # bombero apagando un fuego; el primero es un monigote con extintor
+    "policía": 12353,              # policia de uniforme; el primero sale junto a un coche
     "móvil": 25269,                # smartphone; el primero que sale es un movil de tapa antiguo
 }
 

@@ -112,6 +112,10 @@ Juegos:
 5. **Parejas** — arriba las cosas, abajo sus parejas: *"Lleva el hueso a su pareja"* → perro. Al acertar se
    dice la relación (*"El perro come el hueso"*). Nivel 1: 2 parejas · 2: 3 · 3: 4. Máximo 2 parejas de
    "animal + comida" por ronda para que no haya dudas (el hueso también lo podría querer el gato).
+6. **¿Quién lo hace?** — *"¿Quién bebe agua?"*: tocar (o arrastrar a la pantalla) al personaje correcto entre
+   3-4. Los otros personajes de cada pregunta están elegidos a mano para que no puedan hacer esa acción (el
+   coche no bebe agua), así se responde entendiendo la pregunta y no recordando. Al acertar se ve el vídeo de
+   *Frases simples* con la frase completa.
 
 El contenido de cada juego está en la sección `escucha` de `content/words_source.json` (con artículo:
 `"el perro"`), y `scripts/fetch_pictos.py` le añade los pictogramas.

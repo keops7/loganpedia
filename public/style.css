@@ -811,6 +811,27 @@ html, body {
 }
 .eh-diana-mini.entra { animation: comp-entra 0.35s ease-out; }
 
+/* "¿Quien lo hace?": pantalla donde se ve el video al acertar */
+.eh-pantalla {
+  position: relative;
+  width: min(80vw, 360px);
+  aspect-ratio: 16 / 10;
+  border-radius: 22px;
+  background: white;
+  border: 4px dashed var(--coral);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex: 0 0 auto;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+.eh-pantalla-icono { font-size: 64px; }
+.eh-pantalla.encima { transform: scale(1.05); background: #FFE6DA; border-style: solid; }
+.eh-pantalla.con-video { border: 4px solid var(--verde-oscuro); }
+.eh-pantalla video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.eh-obj.mal { animation: dobble-shake 0.4s ease-in-out; }
+
 /* Celebracion breve al acertar */
 .eh-fiesta { position: absolute; left: 50%; top: 45%; width: 0; height: 0; pointer-events: none; z-index: 60; }
 .eh-fiesta span {
