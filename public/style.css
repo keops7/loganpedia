@@ -587,7 +587,7 @@ html, body {
 .comp-carpeta.bien { animation: dobble-pop 0.5s ease-in-out; }
 .comp-carpeta.mal { animation: dobble-shake 0.4s ease-in-out; }
 .comp-carpeta-emoji { font-size: 44px; line-height: 1; }
-.comp-carpeta-titulo { font-weight: 800; font-size: clamp(15px, 2.2vw, 20px); color: var(--c); }
+.comp-carpeta-titulo { font-weight: 800; font-size: clamp(13px, 3.6vw, 20px); color: var(--c); text-transform: uppercase; }
 .comp-badge {
   position: absolute;
   top: -12px;
