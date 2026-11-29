@@ -794,6 +794,7 @@
     { id: "mete", titulo: "Mete el…", emoji: "📦", niveles: 3, ronda: meteRonda },
     { id: "donde", titulo: "¿Dónde lo pongo?", emoji: "🛏️", niveles: 3, ronda: dondeRonda },
     { id: "cual", titulo: "¿Cuál es?", emoji: "🎨", niveles: 4, ronda: cualRonda },
+    { id: "sirve", titulo: "¿Para qué sirve?", emoji: "🥄", niveles: 3, ronda: sirveRonda },
   ];
 
   var ehCardsEl = document.getElementById("escucha-cards");
@@ -1323,8 +1324,13 @@
         (conTam ? " " + (it.pequeno ? (obj.fem ? "pequeña" : "pequeño") : "grande") : "");
     });
     var objetivo = items[Math.floor(Math.random() * items.length)];
-    var els = {};
+    ehRondaCaja(items, objetivo, "Mete " + objetivo.desc, capitalizar(objetivo.desc) + " está en la caja");
+  }
 
+  // Ronda tipica de "una fila de dibujos + caja" en la que solo vale "objetivo"
+  // (¿Cuál es?, ¿Para qué sirve?).
+  function ehRondaCaja(items, objetivo, orden, textoOk) {
+    var els = [];
     var fila = document.createElement("div");
     fila.className = "eh-fila";
     fila.style.setProperty("--n", items.length);
@@ -1335,7 +1341,7 @@
       var slot = document.createElement("div");
       slot.className = "eh-slot";
       var el = ehDibujo(it);
-      els[it.word] = el;
+      els.push(el);
       slot.appendChild(el);
       fila.appendChild(slot);
       hacerArrastrable(el, {
@@ -1355,15 +1361,34 @@
           encogerHacia(el, dentro);
           setTimeout(function () { ponerDentro(dentro, it); }, 250);
           compRepetirAnimacion(caja, "bien");
-          ehAcierto(capitalizar(it.desc) + " está en la caja");
+          ehAcierto(textoOk);
         },
       });
     });
 
-    eh.ayuda = function () { compRepetirAnimacion(els[objetivo.word], "pista"); };
+    eh.ayuda = function () { compRepetirAnimacion(els[items.indexOf(objetivo)], "pista"); };
     ehStageEl.appendChild(fila);
     ehStageEl.appendChild(caja);
-    ehOrden("Mete " + objetivo.desc);
+    ehOrden(orden);
+  }
+
+  // ----- Juego 4: "¿Para que sirve?" -----
+  // La orden no nombra el objeto, dice para qué sirve: "Mete lo que sirve para
+  // beber", "Mete lo que nos ponemos en los pies".
+  // Nivel 1: 3 opciones de las más fáciles · Nivel 2: 4 de las fáciles · Nivel 3: 4 de todas.
+  var SIRVE_N = [3, 4, 4];
+  var sirveUltimo = "";
+  function sirveRonda(nivel) {
+    var todos = state.content.escucha.sirve;
+    var pool = nivel < 2 ? todos.filter(function (x) { return x.facil; }) : todos;
+    var clave = nivel < 2 ? "sirve-facil" : "sirve";
+    var objetivo = ehSacar(clave, pool, 1)[0];
+    // Al cambiar de nivel cambia el mazo: que no se repita la ultima orden.
+    if (objetivo.word === sirveUltimo) objetivo = ehSacar(clave, pool, 1)[0];
+    sirveUltimo = objetivo.word;
+    var otros = shuffle(pool.filter(function (x) { return x.word !== objetivo.word; })).slice(0, SIRVE_N[nivel] - 1);
+    var items = shuffle([objetivo].concat(otros));
+    ehRondaCaja(items, objetivo, "Mete " + objetivo.orden, objetivo.ok);
   }
 
   buildEscuchaMenu();

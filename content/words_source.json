@@ -1426,6 +1426,111 @@
       "la muñeca",
       "el pato",
       "el conejo"
+    ],
+    "sirve": [
+      {
+        "frase": "el vaso",
+        "orden": "lo que sirve para beber",
+        "ok": "El vaso sirve para beber",
+        "facil": true
+      },
+      {
+        "frase": "el zapato",
+        "orden": "lo que nos ponemos en los pies",
+        "ok": "El zapato va en el pie",
+        "facil": true
+      },
+      {
+        "frase": "la cama",
+        "orden": "lo que sirve para dormir",
+        "ok": "La cama sirve para dormir",
+        "facil": true
+      },
+      {
+        "frase": "la cuchara",
+        "orden": "lo que sirve para comer",
+        "ok": "La cuchara sirve para comer",
+        "facil": true
+      },
+      {
+        "frase": "el gorro",
+        "orden": "lo que nos ponemos en la cabeza",
+        "ok": "El gorro va en la cabeza",
+        "facil": true
+      },
+      {
+        "frase": "la silla",
+        "orden": "lo que sirve para sentarnos",
+        "ok": "La silla sirve para sentarnos",
+        "facil": true
+      },
+      {
+        "frase": "el libro",
+        "orden": "lo que sirve para leer",
+        "ok": "El libro sirve para leer",
+        "facil": true
+      },
+      {
+        "frase": "el jabón",
+        "orden": "lo que sirve para lavarnos las manos",
+        "ok": "El jabón sirve para lavarnos las manos",
+        "facil": true
+      },
+      {
+        "frase": "las tijeras",
+        "orden": "lo que sirve para cortar",
+        "ok": "Las tijeras sirven para cortar"
+      },
+      {
+        "frase": "el cepillo de dientes",
+        "orden": "lo que sirve para lavarnos los dientes",
+        "ok": "El cepillo sirve para lavarnos los dientes"
+      },
+      {
+        "frase": "el peine",
+        "orden": "lo que sirve para peinarnos",
+        "ok": "El peine sirve para peinarnos"
+      },
+      {
+        "frase": "el lápiz",
+        "orden": "lo que sirve para pintar",
+        "ok": "El lápiz sirve para pintar"
+      },
+      {
+        "frase": "la llave",
+        "orden": "lo que sirve para abrir la puerta",
+        "ok": "La llave sirve para abrir la puerta"
+      },
+      {
+        "frase": "el paraguas",
+        "orden": "lo que usamos cuando llueve",
+        "ok": "El paraguas es para cuando llueve"
+      },
+      {
+        "frase": "el móvil",
+        "orden": "lo que sirve para llamar",
+        "ok": "El móvil sirve para llamar"
+      },
+      {
+        "frase": "la toalla",
+        "orden": "lo que sirve para secarnos",
+        "ok": "La toalla sirve para secarnos"
+      },
+      {
+        "frase": "el guante",
+        "orden": "lo que nos ponemos en las manos",
+        "ok": "El guante va en la mano"
+      },
+      {
+        "frase": "la escoba",
+        "orden": "lo que sirve para barrer",
+        "ok": "La escoba sirve para barrer"
+      },
+      {
+        "frase": "las gafas",
+        "orden": "lo que sirve para ver mejor",
+        "ok": "Las gafas sirven para ver mejor"
+      }
     ]
   }
 }

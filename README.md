@@ -106,6 +106,9 @@ Juegos:
 3. **¿Cuál es?** — pelotas, coches y globos iguales que solo cambian de color (rojo, azul, amarillo, verde)
    o de tamaño: *"Mete la pelota roja"*, *"Mete el coche grande"*. Nivel 4: color + tamaño
    (*"Mete la pelota roja pequeña"*). Dibujos propios en SVG para controlar el color exacto.
+4. **¿Para qué sirve?** — la orden no nombra el objeto: *"Mete lo que sirve para beber"*, *"lo que nos
+   ponemos en los pies"*, *"lo que sirve para dormir"*. 3-4 opciones; los niveles 1-2 usan solo los objetos
+   más fáciles (campo `"facil"`), el 3 todos.
 
 El contenido de cada juego está en la sección `escucha` de `content/words_source.json` (con artículo:
 `"el perro"`), y `scripts/fetch_pictos.py` le añade los pictogramas.

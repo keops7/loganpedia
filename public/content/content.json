@@ -771,6 +771,149 @@
         "frase": "el conejo",
         "file": "conejo_2351.png"
       }
+    ],
+    "sirve": [
+      {
+        "word": "vaso",
+        "frase": "el vaso",
+        "file": "vaso_2610.png",
+        "orden": "lo que sirve para beber",
+        "ok": "El vaso sirve para beber",
+        "facil": true
+      },
+      {
+        "word": "zapato",
+        "frase": "el zapato",
+        "file": "zapato_32923.png",
+        "orden": "lo que nos ponemos en los pies",
+        "ok": "El zapato va en el pie",
+        "facil": true
+      },
+      {
+        "word": "cama",
+        "frase": "la cama",
+        "file": "cama_25900.png",
+        "orden": "lo que sirve para dormir",
+        "ok": "La cama sirve para dormir",
+        "facil": true
+      },
+      {
+        "word": "cuchara",
+        "frase": "la cuchara",
+        "file": "cuchara_2362.png",
+        "orden": "lo que sirve para comer",
+        "ok": "La cuchara sirve para comer",
+        "facil": true
+      },
+      {
+        "word": "gorro",
+        "frase": "el gorro",
+        "file": "gorro_39395.png",
+        "orden": "lo que nos ponemos en la cabeza",
+        "ok": "El gorro va en la cabeza",
+        "facil": true
+      },
+      {
+        "word": "silla",
+        "frase": "la silla",
+        "file": "silla_3155.png",
+        "orden": "lo que sirve para sentarnos",
+        "ok": "La silla sirve para sentarnos",
+        "facil": true
+      },
+      {
+        "word": "libro",
+        "frase": "el libro",
+        "file": "libro_25191.png",
+        "orden": "lo que sirve para leer",
+        "ok": "El libro sirve para leer",
+        "facil": true
+      },
+      {
+        "word": "jabón",
+        "frase": "el jabón",
+        "file": "jabon_8094.png",
+        "orden": "lo que sirve para lavarnos las manos",
+        "ok": "El jabón sirve para lavarnos las manos",
+        "facil": true
+      },
+      {
+        "word": "tijeras",
+        "frase": "las tijeras",
+        "file": "tijeras_2591.png",
+        "orden": "lo que sirve para cortar",
+        "ok": "Las tijeras sirven para cortar"
+      },
+      {
+        "word": "cepillo de dientes",
+        "frase": "el cepillo de dientes",
+        "file": "cepillo_de_dientes_2694.png",
+        "orden": "lo que sirve para lavarnos los dientes",
+        "ok": "El cepillo sirve para lavarnos los dientes"
+      },
+      {
+        "word": "peine",
+        "frase": "el peine",
+        "file": "peine_2852.png",
+        "orden": "lo que sirve para peinarnos",
+        "ok": "El peine sirve para peinarnos"
+      },
+      {
+        "word": "lápiz",
+        "frase": "el lápiz",
+        "file": "lapiz_2440.png",
+        "orden": "lo que sirve para pintar",
+        "ok": "El lápiz sirve para pintar"
+      },
+      {
+        "word": "llave",
+        "frase": "la llave",
+        "file": "llave_8153.png",
+        "orden": "lo que sirve para abrir la puerta",
+        "ok": "La llave sirve para abrir la puerta"
+      },
+      {
+        "word": "paraguas",
+        "frase": "el paraguas",
+        "file": "paraguas_2500.png",
+        "orden": "lo que usamos cuando llueve",
+        "ok": "El paraguas es para cuando llueve"
+      },
+      {
+        "word": "móvil",
+        "frase": "el móvil",
+        "file": "movil_25269.png",
+        "orden": "lo que sirve para llamar",
+        "ok": "El móvil sirve para llamar"
+      },
+      {
+        "word": "toalla",
+        "frase": "la toalla",
+        "file": "toalla_2593.png",
+        "orden": "lo que sirve para secarnos",
+        "ok": "La toalla sirve para secarnos"
+      },
+      {
+        "word": "guante",
+        "frase": "el guante",
+        "file": "guante_8353.png",
+        "orden": "lo que nos ponemos en las manos",
+        "ok": "El guante va en la mano"
+      },
+      {
+        "word": "escoba",
+        "frase": "la escoba",
+        "file": "escoba_2693.png",
+        "orden": "lo que sirve para barrer",
+        "ok": "La escoba sirve para barrer"
+      },
+      {
+        "word": "gafas",
+        "frase": "las gafas",
+        "file": "gafas_3329.png",
+        "orden": "lo que sirve para ver mejor",
+        "ok": "Las gafas sirven para ver mejor"
+      }
     ]
   },
   "letters": {
@@ -5856,6 +5999,14 @@
     "flamenco": {
       "id": 3316,
       "file": "flamenco_3316.png"
+    },
+    "cepillo de dientes": {
+      "id": 2694,
+      "file": "cepillo_de_dientes_2694.png"
+    },
+    "móvil": {
+      "id": 25269,
+      "file": "movil_25269.png"
     }
   }
 }
