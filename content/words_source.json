@@ -1377,6 +1377,91 @@
         "el tomate",
         "la sandía"
       ]
+    },
+    {
+      "id": "ropa",
+      "titulo": "Ropa",
+      "emoji": "👕",
+      "es": "es ropa",
+      "items": [
+        "la camiseta",
+        "el pantalón",
+        "el zapato",
+        "el calcetín",
+        "el gorro",
+        "el abrigo",
+        "el vestido",
+        "la bufanda",
+        "el guante",
+        "la falda",
+        "el pijama",
+        "el jersey",
+        "el sombrero"
+      ]
+    },
+    {
+      "id": "cuerpo",
+      "titulo": "Cuerpo",
+      "emoji": "🖐️",
+      "es": "es una parte del cuerpo",
+      "items": [
+        "la mano",
+        "el pie",
+        "el ojo",
+        "la nariz",
+        "la boca",
+        "la oreja",
+        "el brazo",
+        "la pierna",
+        "la barriga",
+        "el dedo",
+        "la lengua"
+      ]
+    },
+    {
+      "id": "casa",
+      "titulo": "Casa",
+      "emoji": "🏠",
+      "es": "es una cosa de la casa",
+      "items": [
+        "la silla",
+        "la mesa",
+        "la cama",
+        "el sofá",
+        "la puerta",
+        "la ventana",
+        "la lámpara",
+        "la televisión",
+        "la nevera",
+        "la bañera",
+        "el armario",
+        "la escoba",
+        "el espejo",
+        "el inodoro"
+      ]
+    },
+    {
+      "id": "juguetes",
+      "titulo": "Juguetes",
+      "emoji": "🧸",
+      "es": "es un juguete",
+      "items": [
+        "la pelota",
+        "la muñeca",
+        "el osito",
+        "el globo",
+        "el tambor",
+        "la cometa",
+        "la peonza",
+        {
+          "frase": "el puzle",
+          "picto": "puzzle"
+        },
+        "el yoyó",
+        "el robot",
+        "el patinete",
+        "los bloques"
+      ]
     }
   ],
   "escucha": {

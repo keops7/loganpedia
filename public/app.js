@@ -497,10 +497,13 @@
   }
 
   // ---------- COMPRENSION ----------
-  // Arrastrar cada dibujo a su carpeta (animales / transportes / comidas).
+  // Arrastrar cada dibujo a su carpeta. Hay 7 carpetas (animales, transportes,
+  // comidas, ropa, cuerpo, casa, juguetes) pero en cada ronda salen solo 3, rotando.
   // Rondas de COMP_POR_RONDA dibujos: al acertar, el dibujo entra en la carpeta y
   // su hueco se queda vacio; al guardar los 8 sale una ronda nueva. Si falla, vuelve.
   var COMP_POR_RONDA = 8;
+  var COMP_CARPETAS_POR_RONDA = 3;
+  var OCULTAR_NOMBRES_KEY = "loganpedia_ocultar_nombres";
   var compObjetosEl = document.getElementById("comp-objetos");
   var compCarpetasEl = document.getElementById("comp-carpetas");
   var compFeedbackEl = document.getElementById("comp-feedback");
@@ -509,24 +512,72 @@
   var compMazos = {};
   var compPartida = 0;
   var compUltimaRonda = {};
+  var compCuenta = {};          // dibujos guardados por carpeta (se ven en el globito)
+  var compMazoCats = [];
+  var compCatsAnteriores = [];
+
+  // Area para papas: ocultar el nombre escrito de los dibujos (asi tiene que
+  // reconocer el dibujo, no leer).
+  function ocultarNombres() {
+    try { return localStorage.getItem(OCULTAR_NOMBRES_KEY) === "1"; } catch (e) { return false; }
+  }
+  function aplicarOcultarNombres() {
+    screens.comprension.classList.toggle("sin-nombres", ocultarNombres());
+  }
+  aplicarOcultarNombres();
 
   function startComprension() {
     if (!state.content) return;
     compCats = {};
     compMazos = {};
+    compCuenta = {};
+    compMazoCats = [];
+    compCatsAnteriores = [];
+    state.content.comprension.forEach(function (cat) { compCats[cat.id] = cat; });
+    aplicarOcultarNombres();
+    compNuevaRonda();
+  }
+
+  // 3 carpetas por ronda sacadas de un mazo barajado, evitando las de la ronda
+  // anterior mientras se pueda: asi van saliendo todas por turnos.
+  function compElegirCats() {
+    var ids = state.content.comprension.map(function (c) { return c.id; });
+    var n = Math.min(COMP_CARPETAS_POR_RONDA, ids.length);
+    var elegidas = [];
+    for (var vuelta = 0; vuelta < 3 && elegidas.length < n; vuelta++) {
+      if (!compMazoCats.length) compMazoCats = shuffle(ids);
+      for (var i = 0; i < compMazoCats.length && elegidas.length < n; i++) {
+        var id = compMazoCats[i];
+        if (elegidas.indexOf(id) >= 0) continue;
+        if (vuelta < 2 && compCatsAnteriores.indexOf(id) >= 0) continue;
+        elegidas.push(id);
+        compMazoCats.splice(i, 1);
+        i--;
+      }
+      if (elegidas.length < n) {
+        compMazoCats = shuffle(ids.filter(function (id) { return elegidas.indexOf(id) < 0; }));
+      }
+    }
+    compCatsAnteriores = elegidas;
+    // Siempre en el mismo orden (el del contenido) para que no bailen de sitio.
+    return ids.filter(function (id) { return elegidas.indexOf(id) >= 0; }).map(function (id) { return compCats[id]; });
+  }
+
+  function compPintarCarpetas(cats) {
     compCarpetasEl.innerHTML = "";
-    state.content.comprension.forEach(function (cat) {
-      compCats[cat.id] = cat;
+    cats.forEach(function (cat) {
       var carpeta = document.createElement("div");
-      carpeta.className = "comp-carpeta";
+      carpeta.className = "comp-carpeta entra";
       carpeta.setAttribute("data-cat", cat.id);
       carpeta.innerHTML =
         '<span class="comp-carpeta-emoji" aria-hidden="true">' + cat.emoji + "</span>" +
         '<span class="comp-carpeta-titulo">' + cat.titulo + "</span>" +
-        '<span class="comp-badge">0</span>';
+        '<span class="comp-badge">' + (compCuenta[cat.id] || 0) + "</span>";
+      carpeta.addEventListener("animationend", function (e) {
+        if (e.animationName === "comp-entra") carpeta.classList.remove("entra");
+      });
       compCarpetasEl.appendChild(carpeta);
     });
-    compNuevaRonda();
   }
 
   // Mazos barajados por categoria (y por grupo granja/selva en animales): se van
@@ -548,7 +599,8 @@
 
   function compNuevaRonda() {
     compPartida++;
-    var cats = state.content.comprension;
+    var cats = compElegirCats();
+    compPintarCarpetas(cats);
     // 8 = 3 + 3 + 2, repartidos al azar entre las tres categorias.
     var cuantos = shuffle([3, 3, 2]);
     // Se evitan tambien los de la ronda anterior: al rebarajar un mazo pequeno
@@ -738,6 +790,7 @@
           if (carpeta) {
             compRepetirAnimacion(carpeta, "mal");
             speak("Inténtalo otra vez");
+            registrarJuego("comprension", false);
           }
         }
       },
@@ -750,7 +803,9 @@
     encogerHacia(el, carpeta);
 
     var badge = carpeta.querySelector(".comp-badge");
-    badge.textContent = String(parseInt(badge.textContent, 10) + 1);
+    compCuenta[item.cat] = (compCuenta[item.cat] || 0) + 1;
+    badge.textContent = String(compCuenta[item.cat]);
+    registrarJuego("comprension", true);
     compRepetirAnimacion(carpeta, "bien");
 
     var frase = item.frase.charAt(0).toUpperCase() + item.frase.slice(1);
@@ -1751,7 +1806,8 @@
   function renderPapasJuegos() {
     var stats = cargarStatsJuegos();
     papasJuegosEl.innerHTML = "";
-    var filas = EH_JUEGOS.filter(function (j) { return stats[j.id]; });
+    var juegos = [{ id: "comprension", titulo: "Comprensión", emoji: "🗂️" }].concat(EH_JUEGOS);
+    var filas = juegos.filter(function (j) { return stats[j.id]; });
     if (!filas.length) {
       var vacio = document.createElement("p");
       vacio.className = "papas-vacio";
@@ -1773,7 +1829,14 @@
     });
   }
 
+  var papasOcultarEl = document.getElementById("papas-ocultar-nombres");
+  papasOcultarEl.addEventListener("change", function () {
+    try { localStorage.setItem(OCULTAR_NOMBRES_KEY, papasOcultarEl.checked ? "1" : "0"); } catch (e) {}
+    aplicarOcultarNombres();
+  });
+
   function renderPapas() {
+    papasOcultarEl.checked = ocultarNombres();
     renderPapasJuegos();
     var stats = loadVocabStats();
     var vistas = LETRAS.filter(function (l) { return stats[l] > 0; });

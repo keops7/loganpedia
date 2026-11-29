@@ -565,6 +565,288 @@
           "file": "sandia_2557.png"
         }
       ]
+    },
+    {
+      "id": "ropa",
+      "titulo": "Ropa",
+      "emoji": "👕",
+      "es": "es ropa",
+      "items": [
+        {
+          "word": "camiseta",
+          "frase": "la camiseta",
+          "file": "camiseta_2309.png"
+        },
+        {
+          "word": "pantalón",
+          "frase": "el pantalón",
+          "file": "pantalon_2565.png"
+        },
+        {
+          "word": "zapato",
+          "frase": "el zapato",
+          "file": "zapato_32923.png"
+        },
+        {
+          "word": "calcetín",
+          "frase": "el calcetín",
+          "file": "calcetin_8339.png"
+        },
+        {
+          "word": "gorro",
+          "frase": "el gorro",
+          "file": "gorro_39395.png"
+        },
+        {
+          "word": "abrigo",
+          "frase": "el abrigo",
+          "file": "abrigo_8122.png"
+        },
+        {
+          "word": "vestido",
+          "frase": "el vestido",
+          "file": "vestido_2613.png"
+        },
+        {
+          "word": "bufanda",
+          "frase": "la bufanda",
+          "file": "bufanda_2290.png"
+        },
+        {
+          "word": "guante",
+          "frase": "el guante",
+          "file": "guante_8353.png"
+        },
+        {
+          "word": "falda",
+          "frase": "la falda",
+          "file": "falda_2391.png"
+        },
+        {
+          "word": "pijama",
+          "frase": "el pijama",
+          "file": "pijama_2522.png"
+        },
+        {
+          "word": "jersey",
+          "frase": "el jersey",
+          "file": "jersey_2436.png"
+        },
+        {
+          "word": "sombrero",
+          "frase": "el sombrero",
+          "file": "sombrero_2572.png"
+        }
+      ]
+    },
+    {
+      "id": "cuerpo",
+      "titulo": "Cuerpo",
+      "emoji": "🖐️",
+      "es": "es una parte del cuerpo",
+      "items": [
+        {
+          "word": "mano",
+          "frase": "la mano",
+          "file": "mano_2928.png"
+        },
+        {
+          "word": "pie",
+          "frase": "el pie",
+          "file": "pie_25327.png"
+        },
+        {
+          "word": "ojo",
+          "frase": "el ojo",
+          "file": "ojo_6573.png"
+        },
+        {
+          "word": "nariz",
+          "frase": "la nariz",
+          "file": "nariz_2887.png"
+        },
+        {
+          "word": "boca",
+          "frase": "la boca",
+          "file": "boca_2663.png"
+        },
+        {
+          "word": "oreja",
+          "frase": "la oreja",
+          "file": "oreja_2871.png"
+        },
+        {
+          "word": "brazo",
+          "frase": "el brazo",
+          "file": "brazo_2669.png"
+        },
+        {
+          "word": "pierna",
+          "frase": "la pierna",
+          "file": "pierna_8666.png"
+        },
+        {
+          "word": "barriga",
+          "frase": "la barriga",
+          "file": "barriga_2786.png"
+        },
+        {
+          "word": "dedo",
+          "frase": "el dedo",
+          "file": "dedo_3298.png"
+        },
+        {
+          "word": "lengua",
+          "frase": "la lengua",
+          "file": "lengua_2944.png"
+        }
+      ]
+    },
+    {
+      "id": "casa",
+      "titulo": "Casa",
+      "emoji": "🏠",
+      "es": "es una cosa de la casa",
+      "items": [
+        {
+          "word": "silla",
+          "frase": "la silla",
+          "file": "silla_3155.png"
+        },
+        {
+          "word": "mesa",
+          "frase": "la mesa",
+          "file": "mesa_3129.png"
+        },
+        {
+          "word": "cama",
+          "frase": "la cama",
+          "file": "cama_25900.png"
+        },
+        {
+          "word": "sofá",
+          "frase": "el sofá",
+          "file": "sofa_25479.png"
+        },
+        {
+          "word": "puerta",
+          "frase": "la puerta",
+          "file": "puerta_3244.png"
+        },
+        {
+          "word": "ventana",
+          "frase": "la ventana",
+          "file": "ventana_2611.png"
+        },
+        {
+          "word": "lámpara",
+          "frase": "la lámpara",
+          "file": "lampara_4936.png"
+        },
+        {
+          "word": "televisión",
+          "frase": "la televisión",
+          "file": "television_25498.png"
+        },
+        {
+          "word": "nevera",
+          "frase": "la nevera",
+          "file": "nevera_3272.png"
+        },
+        {
+          "word": "bañera",
+          "frase": "la bañera",
+          "file": "banera_2272.png"
+        },
+        {
+          "word": "armario",
+          "frase": "el armario",
+          "file": "armario_2258.png"
+        },
+        {
+          "word": "escoba",
+          "frase": "la escoba",
+          "file": "escoba_2693.png"
+        },
+        {
+          "word": "espejo",
+          "frase": "el espejo",
+          "file": "espejo_8573.png"
+        },
+        {
+          "word": "inodoro",
+          "frase": "el inodoro",
+          "file": "inodoro_2430.png"
+        }
+      ]
+    },
+    {
+      "id": "juguetes",
+      "titulo": "Juguetes",
+      "emoji": "🧸",
+      "es": "es un juguete",
+      "items": [
+        {
+          "word": "pelota",
+          "frase": "la pelota",
+          "file": "pelota_3241.png"
+        },
+        {
+          "word": "muñeca",
+          "frase": "la muñeca",
+          "file": "muneca_26238.png"
+        },
+        {
+          "word": "osito",
+          "frase": "el osito",
+          "file": "osito_4945.png"
+        },
+        {
+          "word": "globo",
+          "frase": "el globo",
+          "file": "globo_2408.png"
+        },
+        {
+          "word": "tambor",
+          "frase": "el tambor",
+          "file": "tambor_2578.png"
+        },
+        {
+          "word": "cometa",
+          "frase": "la cometa",
+          "file": "cometa_2350.png"
+        },
+        {
+          "word": "peonza",
+          "frase": "la peonza",
+          "file": "peonza_8663.png"
+        },
+        {
+          "word": "puzle",
+          "frase": "el puzle",
+          "file": "puzzle_2540.png"
+        },
+        {
+          "word": "yoyó",
+          "frase": "el yoyó",
+          "file": "yoyo_8734.png"
+        },
+        {
+          "word": "robot",
+          "frase": "el robot",
+          "file": "robot_6208.png"
+        },
+        {
+          "word": "patinete",
+          "frase": "el patinete",
+          "file": "patinete_2508.png"
+        },
+        {
+          "word": "bloques",
+          "frase": "los bloques",
+          "file": "bloques_4935.png"
+        }
+      ]
     }
   ],
   "escucha": {
@@ -6670,6 +6952,62 @@
     "dientes": {
       "id": 2663,
       "file": "dientes_2663.png"
+    },
+    "camiseta": {
+      "id": 2309,
+      "file": "camiseta_2309.png"
+    },
+    "pantalón": {
+      "id": 2565,
+      "file": "pantalon_2565.png"
+    },
+    "falda": {
+      "id": 2391,
+      "file": "falda_2391.png"
+    },
+    "pijama": {
+      "id": 2522,
+      "file": "pijama_2522.png"
+    },
+    "pelo": {
+      "id": 2851,
+      "file": "pelo_2851.png"
+    },
+    "pierna": {
+      "id": 8666,
+      "file": "pierna_8666.png"
+    },
+    "barriga": {
+      "id": 2786,
+      "file": "barriga_2786.png"
+    },
+    "televisión": {
+      "id": 25498,
+      "file": "television_25498.png"
+    },
+    "cometa": {
+      "id": 2350,
+      "file": "cometa_2350.png"
+    },
+    "peonza": {
+      "id": 8663,
+      "file": "peonza_8663.png"
+    },
+    "yoyó": {
+      "id": 8734,
+      "file": "yoyo_8734.png"
+    },
+    "patinete": {
+      "id": 2508,
+      "file": "patinete_2508.png"
+    },
+    "bloques": {
+      "id": 4935,
+      "file": "bloques_4935.png"
+    },
+    "puzzle": {
+      "id": 2540,
+      "file": "puzzle_2540.png"
     }
   }
 }

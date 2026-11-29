@@ -11,9 +11,12 @@ App web para peques de 3 años, en español, con estas secciones:
 - **¿Qué suena?** — juego de discriminación auditiva: suena un audio real (ladrido, maullido, bocina...) y el niño toca el pictograma correspondiente entre 3 opciones, con avance automático al acertar y sin penalización al fallar.
 - **Conceptos** — pares de opuestos básicos (grande/pequeño, arriba/abajo, dentro/fuera...).
 - **Dobble** — dos tarjetas redondas con un único dibujo en común que hay que encontrar (de 4 a 7 dibujos por tarjeta).
-- **Comprensión** — arrastrar cada dibujo a su carpeta (animales, transportes, comidas...), en rondas de 8.
+- **Comprensión** — arrastrar cada dibujo a su carpeta, en rondas de 8. Hay 7 carpetas (animales, transportes,
+  comidas, ropa, cuerpo, casa y juguetes) y en cada ronda salen 3, rotando. Al acertar dice la frase completa
+  (*"El perro es un animal"*).
 - **Escucha y haz** — juegos de arrastrar en los que la orden llega **solo por voz** (ver abajo).
-- **Área para papás** (botón 📊 del inicio) — letras más vistas y aciertos/fallos de cada juego.
+- **Área para papás** (botón 📊 del inicio) — letras más vistas, aciertos/fallos de cada juego y un interruptor
+  para ocultar el nombre escrito de los dibujos en Comprensión.
 
 La sección *Frase libre* (banco de pictogramas para construir frases) está oculta del menú hasta rediseñarla.
 
