@@ -695,6 +695,17 @@ html, body {
 .eh-obj.arrastrando { z-index: 50; cursor: grabbing; box-shadow: 0 14px 24px rgba(0,0,0,0.22); }
 .eh-obj.entra { animation: comp-entra 0.35s ease-out; }
 .eh-obj.pista { animation: eh-pista 0.9s ease-in-out; }
+.eh-obj.toque { animation: eh-toque 0.35s ease-in-out; }
+@keyframes eh-toque {
+  0%, 100% { transform: translateY(0) scale(1); }
+  45% { transform: translateY(-10px) scale(1.06); }
+}
+/* Dibujos propios en SVG (¿Cuál es?): el pequeño ocupa algo más de la mitad */
+.eh-obj svg { width: 100%; height: 100%; pointer-events: none; }
+.eh-obj.pequeno svg { width: 52%; height: 52%; }
+.eh-puesto-svg { height: 100%; aspect-ratio: 1 / 1; display: flex; align-items: flex-end; justify-content: center; }
+.eh-puesto-svg svg { width: 100%; height: 100%; }
+.eh-puesto-svg.pequeno svg { width: 55%; height: 55%; }
 @keyframes eh-pista {
   0%, 100% { transform: rotate(0) scale(1); }
   20% { transform: rotate(-10deg) scale(1.14); }

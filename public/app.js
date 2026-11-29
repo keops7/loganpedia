@@ -793,6 +793,7 @@
   var EH_JUEGOS = [
     { id: "mete", titulo: "Mete el…", emoji: "📦", niveles: 3, ronda: meteRonda },
     { id: "donde", titulo: "¿Dónde lo pongo?", emoji: "🛏️", niveles: 3, ronda: dondeRonda },
+    { id: "cual", titulo: "¿Cuál es?", emoji: "🎨", niveles: 4, ronda: cualRonda },
   ];
 
   var ehCardsEl = document.getElementById("escucha-cards");
@@ -1003,8 +1004,14 @@
     el.className = "eh-obj entra" + (cls ? " " + cls : "");
     el.setAttribute("role", "button");
     el.setAttribute("aria-label", "dibujo");
-    el.innerHTML = '<img src="assets/pictos/' + it.file + '" alt="">';
-    el.addEventListener("animationend", function () { el.classList.remove("entra", "pista"); });
+    if (it.svg) {
+      // Dibujos propios (¿Cuál es?): el tamaño forma parte de la orden.
+      el.innerHTML = it.svg;
+      if (it.pequeno) el.classList.add("pequeno");
+    } else {
+      el.innerHTML = '<img src="assets/pictos/' + it.file + '" alt="">';
+    }
+    el.addEventListener("animationend", function () { el.classList.remove("entra", "pista", "toque"); });
     return el;
   }
 
@@ -1035,12 +1042,19 @@
     return caja;
   }
   function ponerDentro(contenedor, it) {
-    var img = document.createElement("img");
-    img.className = "eh-puesto entra";
-    img.src = "assets/pictos/" + it.file;
-    img.alt = "";
-    contenedor.appendChild(img);
-    return img;
+    var el;
+    if (it.svg) {
+      el = document.createElement("div");
+      el.className = "eh-puesto eh-puesto-svg entra" + (it.pequeno ? " pequeno" : "");
+      el.innerHTML = it.svg;
+    } else {
+      el = document.createElement("img");
+      el.className = "eh-puesto entra";
+      el.src = "assets/pictos/" + it.file;
+      el.alt = "";
+    }
+    contenedor.appendChild(el);
+    return el;
   }
 
   // ----- Juego 1: "Mete el..." -----
@@ -1072,7 +1086,7 @@
         puede: function () { return !eh.bloqueado; },
         zonaEn: function (x, y) { return puntoDentro(caja, x, y) ? caja : null; },
         marcar: function (z) { caja.classList.toggle("encima", !!z); },
-        tap: function () { speak(it.word); },
+        tap: function () { compRepetirAnimacion(el, "toque"); },
         soltar: function (z) {
           if (!z) { volverASuSitio(el); return; }
           if (it.word !== pendientes[0].word) {
@@ -1212,7 +1226,7 @@
       puede: function () { return !eh.bloqueado; },
       zonaEn: zonaEn,
       marcar: function (z) { zonas.forEach(function (x) { x.classList.toggle("encima", x === z); }); },
-      tap: function () { speak(it.word); },
+      tap: function () { compRepetirAnimacion(el, "toque"); },
       soltar: function (z) {
         if (!z) { volverASuSitio(el); return; }
         if (z.getAttribute("data-rel") !== elegida.rel) {
@@ -1237,6 +1251,119 @@
     ehStageEl.appendChild(escena);
     ehStageEl.appendChild(salida);
     ehOrden("Pon " + it.frase + " " + DONDE_TXT[elegida.rel] + " " + mueble.frase);
+  }
+
+  // ----- Juego 3: "¿Cual es?" -----
+  // Varios dibujos iguales que solo cambian de color o de tamaño:
+  // "Mete la pelota roja", "Mete el coche grande". Dibujos propios en SVG para
+  // controlar exactamente el color.
+  // Nivel 1: 3 colores · Nivel 2: grande/pequeño · Nivel 3: 4 colores ·
+  // Nivel 4: color + tamaño ("Mete la pelota roja pequeña").
+  var CUAL_COLORES = [
+    { m: "rojo", f: "roja", hex: "#E53935" },
+    { m: "azul", f: "azul", hex: "#1E88E5" },
+    { m: "amarillo", f: "amarilla", hex: "#FDD835" },
+    { m: "verde", f: "verde", hex: "#43A047" },
+  ];
+  var CUAL_OBJETOS = [
+    {
+      id: "pelota", frase: "la pelota", fem: true,
+      svg: function (c) {
+        return '<svg viewBox="0 0 100 100" aria-hidden="true">' +
+          '<circle cx="50" cy="50" r="44" fill="' + c + '" stroke="#2E2A26" stroke-width="4"/>' +
+          '<path d="M9 44 Q50 66 91 44" fill="none" stroke="#FFFFFF" stroke-width="8" opacity="0.85"/>' +
+          '<path d="M30 12 Q42 50 30 88" fill="none" stroke="#FFFFFF" stroke-width="6" opacity="0.6"/>' +
+          '<ellipse cx="66" cy="26" rx="9" ry="6" fill="#FFFFFF" opacity="0.55"/>' +
+          "</svg>";
+      },
+    },
+    {
+      id: "coche", frase: "el coche", fem: false,
+      svg: function (c) {
+        return '<svg viewBox="0 0 100 100" aria-hidden="true"><g transform="translate(0 8)">' +
+          '<path d="M6 64 L6 50 Q8 41 19 39 L29 38 L39 22 Q42 18 48 18 L70 18 Q76 18 79 23 L89 38 Q96 40 96 49 L96 64 Z" fill="' + c + '" stroke="#2E2A26" stroke-width="4" stroke-linejoin="round"/>' +
+          '<path d="M44 24 L37 37 L58 37 L58 24 Z M62 24 L62 37 L83 37 L76 24 Z" fill="#D6F0FF" stroke="#2E2A26" stroke-width="3" stroke-linejoin="round"/>' +
+          '<circle cx="27" cy="65" r="11" fill="#2E2A26"/><circle cx="27" cy="65" r="4.5" fill="#C9C9C9"/>' +
+          '<circle cx="76" cy="65" r="11" fill="#2E2A26"/><circle cx="76" cy="65" r="4.5" fill="#C9C9C9"/>' +
+          "</g></svg>";
+      },
+    },
+    {
+      id: "globo", frase: "el globo", fem: false,
+      svg: function (c) {
+        return '<svg viewBox="0 0 100 100" aria-hidden="true">' +
+          '<path d="M50 77 Q43 86 51 92 Q58 97 50 100" fill="none" stroke="#555" stroke-width="2.5"/>' +
+          '<polygon points="45,79 55,79 50,71" fill="' + c + '" stroke="#2E2A26" stroke-width="3" stroke-linejoin="round"/>' +
+          '<ellipse cx="50" cy="39" rx="30" ry="35" fill="' + c + '" stroke="#2E2A26" stroke-width="4"/>' +
+          '<ellipse cx="38" cy="25" rx="7" ry="11" fill="#FFFFFF" opacity="0.5"/>' +
+          "</svg>";
+      },
+    },
+  ];
+
+  function cualRonda(nivel) {
+    var obj = ehSacar("cual", CUAL_OBJETOS, 1, function (o) { return o.id; })[0];
+    var colores = shuffle(CUAL_COLORES);
+    var items = [];
+    var conColor = nivel !== 1, conTam = nivel === 1 || nivel === 3;
+    if (nivel === 0) items = colores.slice(0, 3).map(function (c) { return { color: c }; });
+    if (nivel === 1) items = [{ color: colores[0] }, { color: colores[0], pequeno: true }];
+    if (nivel === 2) items = colores.map(function (c) { return { color: c }; });
+    if (nivel === 3) {
+      items = [colores[0], colores[1]].reduce(function (acc, c) {
+        return acc.concat([{ color: c }, { color: c, pequeno: true }]);
+      }, []);
+    }
+    items = shuffle(items);
+    items.forEach(function (it, i) {
+      it.word = "cual" + i;
+      it.svg = obj.svg(it.color.hex);
+      it.desc = obj.frase +
+        (conColor ? " " + (obj.fem ? it.color.f : it.color.m) : "") +
+        (conTam ? " " + (it.pequeno ? (obj.fem ? "pequeña" : "pequeño") : "grande") : "");
+    });
+    var objetivo = items[Math.floor(Math.random() * items.length)];
+    var els = {};
+
+    var fila = document.createElement("div");
+    fila.className = "eh-fila";
+    fila.style.setProperty("--n", items.length);
+    var caja = crearCaja();
+    var dentro = caja.querySelector(".eh-caja-dentro");
+
+    items.forEach(function (it) {
+      var slot = document.createElement("div");
+      slot.className = "eh-slot";
+      var el = ehDibujo(it);
+      els[it.word] = el;
+      slot.appendChild(el);
+      fila.appendChild(slot);
+      hacerArrastrable(el, {
+        puede: function () { return !eh.bloqueado; },
+        zonaEn: function (x, y) { return puntoDentro(caja, x, y) ? caja : null; },
+        marcar: function (z) { caja.classList.toggle("encima", !!z); },
+        tap: function () { compRepetirAnimacion(el, "toque"); },
+        soltar: function (z) {
+          if (!z) { volverASuSitio(el); return; }
+          if (it !== objetivo) {
+            volverASuSitio(el);
+            compRepetirAnimacion(caja, "mal");
+            ehFallo();
+            return;
+          }
+          el.classList.add("colocado");
+          encogerHacia(el, dentro);
+          setTimeout(function () { ponerDentro(dentro, it); }, 250);
+          compRepetirAnimacion(caja, "bien");
+          ehAcierto(capitalizar(it.desc) + " está en la caja");
+        },
+      });
+    });
+
+    eh.ayuda = function () { compRepetirAnimacion(els[objetivo.word], "pista"); };
+    ehStageEl.appendChild(fila);
+    ehStageEl.appendChild(caja);
+    ehOrden("Mete " + objetivo.desc);
   }
 
   buildEscuchaMenu();

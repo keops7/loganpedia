@@ -88,6 +88,8 @@ aciertan escuchando. Todos comparten el mismo motor (`app.js`, sección *ESCUCHA
 - Arrastre con Touch Events + ratón (el mismo de Comprensión; Pointer Events fallaba en iOS). Solo se bloquea
   el gesto sobre el dibujo, el resto de la pantalla sigue pudiendo hacer scroll.
 - Botón grande 👂 para repetir la orden; si pasan ~8 s sin tocar nada, la orden se repite sola (máx. 3 veces).
+- Tocar un dibujo sin arrastrarlo no dice su nombre (solo da un saltito): así no se puede acertar probando
+  uno a uno, hay que entender la orden.
 - Sin penalización: al fallar el dibujo vuelve a su sitio y se repite la orden; tras 2 fallos seguidos en la
   misma orden, el dibujo (o la zona) correcto se mueve un poco como pista.
 - Al acertar: sonido (`assets/sounds/acierto.mp3`, generado para la app), estrellas y la frase completa.
@@ -101,6 +103,9 @@ Juegos:
    Nivel 3: dos órdenes seguidas (*"Mete el perro y luego el coche"*), en ese orden.
 2. **¿Dónde lo pongo?** — *"Pon el gato encima de la mesa"*: un mueble dibujado (mesa, cama o caja) con zonas
    alrededor y un dibujo para mover. Nivel 1: encima/dentro · nivel 2: + debajo · nivel 3: + al lado.
+3. **¿Cuál es?** — pelotas, coches y globos iguales que solo cambian de color (rojo, azul, amarillo, verde)
+   o de tamaño: *"Mete la pelota roja"*, *"Mete el coche grande"*. Nivel 4: color + tamaño
+   (*"Mete la pelota roja pequeña"*). Dibujos propios en SVG para controlar el color exacto.
 
 El contenido de cada juego está en la sección `escucha` de `content/words_source.json` (con artículo:
 `"el perro"`), y `scripts/fetch_pictos.py` le añade los pictogramas.
