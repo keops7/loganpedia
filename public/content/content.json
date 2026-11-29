@@ -734,6 +734,43 @@
         "frase": "el vaso",
         "file": "vaso_2610.png"
       }
+    ],
+    "donde": [
+      {
+        "word": "gato",
+        "frase": "el gato",
+        "file": "gato_7114.png"
+      },
+      {
+        "word": "perro",
+        "frase": "el perro",
+        "file": "perro_7202.png"
+      },
+      {
+        "word": "pelota",
+        "frase": "la pelota",
+        "file": "pelota_3241.png"
+      },
+      {
+        "word": "osito",
+        "frase": "el osito",
+        "file": "osito_4945.png"
+      },
+      {
+        "word": "muñeca",
+        "frase": "la muñeca",
+        "file": "muneca_26238.png"
+      },
+      {
+        "word": "pato",
+        "frase": "el pato",
+        "file": "pato_28479.png"
+      },
+      {
+        "word": "conejo",
+        "frase": "el conejo",
+        "file": "conejo_2351.png"
+      }
     ]
   },
   "letters": {

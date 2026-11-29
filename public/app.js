@@ -792,6 +792,7 @@
 
   var EH_JUEGOS = [
     { id: "mete", titulo: "Mete el…", emoji: "📦", niveles: 3, ronda: meteRonda },
+    { id: "donde", titulo: "¿Dónde lo pongo?", emoji: "🛏️", niveles: 3, ronda: dondeRonda },
   ];
 
   var ehCardsEl = document.getElementById("escucha-cards");
@@ -1104,6 +1105,138 @@
     ehOrden(doble
       ? "Mete " + objetivos[0].frase + " y luego " + objetivos[1].frase
       : "Mete " + objetivos[0].frase + " en la caja");
+  }
+
+  // ----- Juego 2: "¿Donde lo pongo?" -----
+  // Un mueble (mesa, cama o caja) con zonas alrededor y un dibujo para mover.
+  // Nivel 1: encima / dentro · Nivel 2: + debajo · Nivel 3: + al lado.
+  var DONDE_RELS = [["encima", "dentro"], ["encima", "dentro", "debajo"], ["encima", "dentro", "debajo", "lado"]];
+  var DONDE_TXT = { encima: "encima de", debajo: "debajo de", dentro: "dentro de", lado: "al lado de" };
+  var DONDE_MUEBLES = {
+    mesa: {
+      frase: "la mesa",
+      rels: ["encima", "debajo", "lado"],
+      svg:
+        '<svg class="eh-capa" viewBox="0 0 200 160" aria-hidden="true">' +
+        '<rect x="22" y="80" width="13" height="78" rx="3" fill="#9A5B2A" stroke="#5E3414" stroke-width="3"/>' +
+        '<rect x="165" y="80" width="13" height="78" rx="3" fill="#9A5B2A" stroke="#5E3414" stroke-width="3"/>' +
+        '<rect x="8" y="66" width="184" height="16" rx="5" fill="#C27B3E" stroke="#5E3414" stroke-width="3"/>' +
+        "</svg>",
+      // Zonas en % del mueble: [left, top, width, height].
+      zonas: { encima: [4, 0, 92, 41], debajo: [18, 52, 64, 48] },
+    },
+    cama: {
+      frase: "la cama",
+      rels: ["encima", "debajo", "lado"],
+      svg:
+        '<svg class="eh-capa" viewBox="0 0 200 160" aria-hidden="true">' +
+        '<rect x="28" y="88" width="11" height="68" rx="3" fill="#7A4B22" stroke="#4A2A10" stroke-width="3"/>' +
+        '<rect x="178" y="88" width="11" height="68" rx="3" fill="#7A4B22" stroke="#4A2A10" stroke-width="3"/>' +
+        '<rect x="6" y="24" width="22" height="132" rx="6" fill="#A8692F" stroke="#4A2A10" stroke-width="3"/>' +
+        '<rect x="22" y="78" width="172" height="14" rx="4" fill="#A8692F" stroke="#4A2A10" stroke-width="3"/>' +
+        '<rect x="24" y="60" width="168" height="20" rx="8" fill="#FFFFFF" stroke="#4A2A10" stroke-width="3"/>' +
+        '<ellipse cx="50" cy="56" rx="20" ry="9" fill="#FFFFFF" stroke="#4A2A10" stroke-width="3"/>' +
+        '<rect x="80" y="56" width="114" height="28" rx="8" fill="#5FA8FF" stroke="#4A2A10" stroke-width="3"/>' +
+        '<path d="M96 62 v18 M120 62 v18 M144 62 v18 M168 62 v18" stroke="#3A8FFF" stroke-width="3"/>' +
+        "</svg>",
+      zonas: { encima: [14, 0, 84, 34], debajo: [22, 59, 64, 41] },
+    },
+    caja: {
+      frase: "la caja",
+      rels: ["dentro", "lado"],
+    },
+  };
+  var dondeAnterior = "";
+
+  function dondeRonda(nivel) {
+    var rels = DONDE_RELS[nivel];
+    var opciones = [];
+    Object.keys(DONDE_MUEBLES).forEach(function (m) {
+      DONDE_MUEBLES[m].rels.forEach(function (r) {
+        if (rels.indexOf(r) >= 0 && m + r !== dondeAnterior) opciones.push({ mueble: m, rel: r });
+      });
+    });
+    // Primero se elige la relacion (todas igual de probables) y luego el mueble.
+    var rel = shuffle(rels.filter(function (r) {
+      return opciones.some(function (o) { return o.rel === r; });
+    }))[0];
+    var elegida = shuffle(opciones.filter(function (o) { return o.rel === rel; }))[0];
+    dondeAnterior = elegida.mueble + elegida.rel;
+    var mueble = DONDE_MUEBLES[elegida.mueble];
+    var it = ehSacar("donde", state.content.escucha.donde, 1)[0];
+
+    var escena = document.createElement("div");
+    escena.className = "eh-escena";
+    var zonas = [];
+    function zona(r, cls) {
+      var z = document.createElement("div");
+      z.className = "eh-zona" + (cls ? " " + cls : "");
+      z.setAttribute("data-rel", r);
+      zonas.push(z);
+      return z;
+    }
+    escena.appendChild(zona("lado", "eh-lado"));
+    var cont = document.createElement("div");
+    cont.className = "eh-mueble eh-mueble-" + elegida.mueble;
+    if (elegida.mueble === "caja") {
+      var caja = crearCaja();
+      caja.classList.add("eh-zona");
+      caja.setAttribute("data-rel", "dentro");
+      zonas.push(caja);
+      cont.appendChild(caja);
+    } else {
+      cont.innerHTML = mueble.svg;
+      Object.keys(mueble.zonas).forEach(function (r) {
+        var z = zona(r, "eh-zona-" + r);
+        var p = mueble.zonas[r];
+        z.style.left = p[0] + "%";
+        z.style.top = p[1] + "%";
+        z.style.width = p[2] + "%";
+        z.style.height = p[3] + "%";
+        cont.appendChild(z);
+      });
+    }
+    escena.appendChild(cont);
+    escena.appendChild(zona("lado", "eh-lado"));
+
+    var salida = document.createElement("div");
+    salida.className = "eh-salida";
+    var el = ehDibujo(it);
+    salida.appendChild(el);
+
+    function zonaEn(x, y) {
+      for (var i = 0; i < zonas.length; i++) if (puntoDentro(zonas[i], x, y)) return zonas[i];
+      return null;
+    }
+    hacerArrastrable(el, {
+      puede: function () { return !eh.bloqueado; },
+      zonaEn: zonaEn,
+      marcar: function (z) { zonas.forEach(function (x) { x.classList.toggle("encima", x === z); }); },
+      tap: function () { speak(it.word); },
+      soltar: function (z) {
+        if (!z) { volverASuSitio(el); return; }
+        if (z.getAttribute("data-rel") !== elegida.rel) {
+          volverASuSitio(el);
+          compRepetirAnimacion(z, "mal");
+          ehFallo();
+          return;
+        }
+        el.classList.add("colocado");
+        encogerHacia(el, z);
+        var destino = z.querySelector(".eh-caja-dentro") || z;
+        setTimeout(function () { ponerDentro(destino, it); }, 250);
+        ehAcierto(capitalizar(it.frase) + " está " + DONDE_TXT[elegida.rel] + " " + mueble.frase);
+      },
+    });
+
+    eh.ayuda = function () {
+      zonas.forEach(function (z) {
+        if (z.getAttribute("data-rel") === elegida.rel) compRepetirAnimacion(z, "pista");
+      });
+    };
+    ehStageEl.appendChild(escena);
+    ehStageEl.appendChild(salida);
+    ehOrden("Pon " + it.frase + " " + DONDE_TXT[elegida.rel] + " " + mueble.frase);
   }
 
   buildEscuchaMenu();

@@ -733,6 +733,41 @@ html, body {
 .eh-puesto { object-fit: contain; pointer-events: none; }
 .eh-puesto.entra { animation: comp-entra 0.35s ease-out; }
 
+/* "¿Donde lo pongo?": escena con mueble y zonas alrededor */
+.eh-escena {
+  position: relative;
+  width: 100%;
+  /* En horizontal (iPad) el ancho lo limita la altura para que quepa sin scroll. */
+  max-width: min(640px, calc((100vh - 430px) * 2));
+  max-width: min(640px, calc((100dvh - 430px) * 2));
+  display: flex;
+  align-items: flex-end;
+  border-bottom: 6px solid #E2C9AE;
+}
+.eh-lado { flex: 0 0 19%; align-self: stretch; }
+.eh-mueble { position: relative; flex: 0 0 62%; aspect-ratio: 200 / 160; }
+.eh-mueble-caja { aspect-ratio: auto; display: flex; justify-content: center; }
+.eh-mueble-caja .eh-caja { width: 100%; }
+.eh-zona {
+  position: relative;
+  border-radius: 16px;
+  border: 3px dashed transparent;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.eh-mueble > .eh-zona:not(.eh-caja) { position: absolute; }
+.eh-zona.encima:not(.eh-caja) { background: rgba(232, 98, 58, 0.12); border-color: rgba(232, 98, 58, 0.55); }
+.eh-zona.mal { animation: dobble-shake 0.4s ease-in-out; }
+.eh-zona.pista { animation: eh-zona-pista 1s ease-in-out; }
+@keyframes eh-zona-pista {
+  0%, 100% { background: transparent; }
+  30%, 70% { background: rgba(255, 201, 60, 0.45); }
+}
+.eh-zona > .eh-puesto { width: min(90%, 90px); max-height: 100%; }
+.eh-salida { width: min(30vw, 130px); aspect-ratio: 1 / 1; flex: 0 0 auto; }
+
 /* Celebracion breve al acertar */
 .eh-fiesta { position: absolute; left: 50%; top: 45%; width: 0; height: 0; pointer-events: none; z-index: 60; }
 .eh-fiesta span {

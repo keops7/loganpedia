@@ -99,6 +99,8 @@ Juegos:
 
 1. **Mete el…** — *"Mete el perro en la caja"*: 3-4 dibujos y una caja; solo vale el dibujo nombrado.
    Nivel 3: dos órdenes seguidas (*"Mete el perro y luego el coche"*), en ese orden.
+2. **¿Dónde lo pongo?** — *"Pon el gato encima de la mesa"*: un mueble dibujado (mesa, cama o caja) con zonas
+   alrededor y un dibujo para mover. Nivel 1: encima/dentro · nivel 2: + debajo · nivel 3: + al lado.
 
 El contenido de cada juego está en la sección `escucha` de `content/words_source.json` (con artículo:
 `"el perro"`), y `scripts/fetch_pictos.py` le añade los pictogramas.
