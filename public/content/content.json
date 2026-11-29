@@ -567,6 +567,175 @@
       ]
     }
   ],
+  "escucha": {
+    "mete": [
+      {
+        "word": "perro",
+        "frase": "el perro",
+        "file": "perro_7202.png"
+      },
+      {
+        "word": "gato",
+        "frase": "el gato",
+        "file": "gato_7114.png"
+      },
+      {
+        "word": "vaca",
+        "frase": "la vaca",
+        "file": "vaca_2609.png"
+      },
+      {
+        "word": "pato",
+        "frase": "el pato",
+        "file": "pato_28479.png"
+      },
+      {
+        "word": "caballo",
+        "frase": "el caballo",
+        "file": "caballo_2294.png"
+      },
+      {
+        "word": "cerdo",
+        "frase": "el cerdo",
+        "file": "cerdo_24972.png"
+      },
+      {
+        "word": "oveja",
+        "frase": "la oveja",
+        "file": "oveja_2489.png"
+      },
+      {
+        "word": "gallina",
+        "frase": "la gallina",
+        "file": "gallina_2403.png"
+      },
+      {
+        "word": "conejo",
+        "frase": "el conejo",
+        "file": "conejo_2351.png"
+      },
+      {
+        "word": "pez",
+        "frase": "el pez",
+        "file": "pez_2520.png"
+      },
+      {
+        "word": "pájaro",
+        "frase": "el pájaro",
+        "file": "pajaro_2490.png"
+      },
+      {
+        "word": "coche",
+        "frase": "el coche",
+        "file": "coche_2339.png"
+      },
+      {
+        "word": "tren",
+        "frase": "el tren",
+        "file": "tren_21399.png"
+      },
+      {
+        "word": "avión",
+        "frase": "el avión",
+        "file": "avion_2264.png"
+      },
+      {
+        "word": "barco",
+        "frase": "el barco",
+        "file": "barco_6932.png"
+      },
+      {
+        "word": "moto",
+        "frase": "la moto",
+        "file": "moto_7166.png"
+      },
+      {
+        "word": "autobús",
+        "frase": "el autobús",
+        "file": "autobus_2262.png"
+      },
+      {
+        "word": "bicicleta",
+        "frase": "la bicicleta",
+        "file": "bicicleta_6935.png"
+      },
+      {
+        "word": "manzana",
+        "frase": "la manzana",
+        "file": "manzana_2462.png"
+      },
+      {
+        "word": "plátano",
+        "frase": "el plátano",
+        "file": "platano_2530.png"
+      },
+      {
+        "word": "pan",
+        "frase": "el pan",
+        "file": "pan_2494.png"
+      },
+      {
+        "word": "galleta",
+        "frase": "la galleta",
+        "file": "galleta_de_chocolate_3331.png"
+      },
+      {
+        "word": "huevo",
+        "frase": "el huevo",
+        "file": "huevo_2427.png"
+      },
+      {
+        "word": "helado",
+        "frase": "el helado",
+        "file": "helado_35209.png"
+      },
+      {
+        "word": "pelota",
+        "frase": "la pelota",
+        "file": "pelota_3241.png"
+      },
+      {
+        "word": "muñeca",
+        "frase": "la muñeca",
+        "file": "muneca_26238.png"
+      },
+      {
+        "word": "osito",
+        "frase": "el osito",
+        "file": "osito_4945.png"
+      },
+      {
+        "word": "globo",
+        "frase": "el globo",
+        "file": "globo_2408.png"
+      },
+      {
+        "word": "zapato",
+        "frase": "el zapato",
+        "file": "zapato_32923.png"
+      },
+      {
+        "word": "cuchara",
+        "frase": "la cuchara",
+        "file": "cuchara_2362.png"
+      },
+      {
+        "word": "libro",
+        "frase": "el libro",
+        "file": "libro_25191.png"
+      },
+      {
+        "word": "llave",
+        "frase": "la llave",
+        "file": "llave_8153.png"
+      },
+      {
+        "word": "vaso",
+        "frase": "el vaso",
+        "file": "vaso_2610.png"
+      }
+    ]
+  },
   "letters": {
     "A": {
       "facil": [

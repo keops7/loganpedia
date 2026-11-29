@@ -29,6 +29,7 @@
     stopSound();
     var video = document.getElementById("frase-video");
     if (video) video.pause();
+    ehParar();
   }
 
   document.body.addEventListener("click", function (e) {
@@ -58,6 +59,9 @@
     }
     if (target === "comprension") {
       startComprension();
+    }
+    if (target === "escucha" && btn.dataset.juego) {
+      ehStart(btn.dataset.juego);
     }
   });
 
@@ -617,13 +621,22 @@
     el.classList.add(cls);
   }
 
+  // Motor de arrastre comun (Comprension y "Escucha y haz").
   // Touch Events + raton (no Pointer Events): en iOS, Pointer Events cancelaba
   // los gestos largos (ver Area para papas); touchmove con preventDefault no.
-  function compArrastrable(el, item) {
+  // Solo se bloquea el gesto sobre el propio dibujo: el resto de la pantalla
+  // sigue pudiendo hacer scroll.
+  //   o.zonaEn(x, y) -> zona bajo el dedo (o null)
+  //   o.marcar(zona) -> resaltar la zona mientras se arrastra encima
+  //   o.tap()        -> toque sin arrastrar
+  //   o.soltar(zona, x, y) -> se suelta tras arrastrar (zona puede ser null)
+  //   o.puede()      -> opcional; false = no se deja coger ahora
+  function hacerArrastrable(el, o) {
     var x0 = 0, y0 = 0, activo = false, movido = false, toqueId = null;
 
     function inicio(x, y) {
-      if (el.classList.contains("colocado")) return;
+      if (el.classList.contains("colocado")) return false;
+      if (o.puede && !o.puede()) return false;
       activo = true;
       movido = false;
       x0 = x;
@@ -631,34 +644,26 @@
       el.classList.remove("entra");
       el.style.transition = "none";
       el.classList.add("arrastrando");
+      return true;
     }
     function mover(x, y) {
       if (!activo) return;
       var dx = x - x0, dy = y - y0;
       if (Math.abs(dx) + Math.abs(dy) > 8) movido = true;
       el.style.transform = "translate(" + dx + "px," + dy + "px) scale(1.12)";
-      compMarcarEncima(compCarpetaEn(x, y));
+      o.marcar(o.zonaEn(x, y));
     }
     function fin(x, y) {
       if (!activo) return;
       activo = false;
       el.classList.remove("arrastrando");
-      compMarcarEncima(null);
+      o.marcar(null);
       if (!movido) {
-        compVolver(el);
-        speak(item.word);
+        volverASuSitio(el);
+        o.tap();
         return;
       }
-      var carpeta = compCarpetaEn(x, y);
-      if (carpeta && carpeta.getAttribute("data-cat") === item.cat) {
-        compAcierto(el, item, carpeta);
-      } else {
-        compVolver(el);
-        if (carpeta) {
-          compRepetirAnimacion(carpeta, "mal");
-          speak("Inténtalo otra vez");
-        }
-      }
+      o.soltar(o.zonaEn(x, y), x, y);
     }
 
     function toque(e, id) {
@@ -691,7 +696,7 @@
 
     el.addEventListener("mousedown", function (e) {
       e.preventDefault();
-      inicio(e.clientX, e.clientY);
+      if (!inicio(e.clientX, e.clientY)) return;
       function onMove(ev) { mover(ev.clientX, ev.clientY); }
       function onUp(ev) {
         window.removeEventListener("mousemove", onMove);
@@ -703,22 +708,46 @@
     });
   }
 
-  function compVolver(el) {
+  function volverASuSitio(el) {
     el.style.transition = "transform 0.4s cubic-bezier(0.3, 1.4, 0.5, 1)";
     el.style.transform = "translate(0px, 0px) scale(1)";
   }
 
-  function compAcierto(el, item, carpeta) {
-    var partida = compPartida;
-    el.classList.add("colocado");
+  // Lleva el dibujo (ya arrastrado) hasta el centro de "destino" encogiendose.
+  function encogerHacia(el, destino) {
     var re = el.getBoundingClientRect();
-    var rc = carpeta.getBoundingClientRect();
+    var rc = destino.getBoundingClientRect();
     var actual = new DOMMatrix(getComputedStyle(el).transform);
     var dx = actual.m41 + (rc.left + rc.width / 2) - (re.left + re.width / 2);
     var dy = actual.m42 + (rc.top + rc.height / 2) - (re.top + re.height / 2);
     el.style.transition = "transform 0.35s ease-in, opacity 0.35s ease-in";
     el.style.transform = "translate(" + dx + "px," + dy + "px) scale(0.2)";
     el.style.opacity = "0";
+  }
+
+  function compArrastrable(el, item) {
+    hacerArrastrable(el, {
+      zonaEn: compCarpetaEn,
+      marcar: compMarcarEncima,
+      tap: function () { speak(item.word); },
+      soltar: function (carpeta) {
+        if (carpeta && carpeta.getAttribute("data-cat") === item.cat) {
+          compAcierto(el, item, carpeta);
+        } else {
+          volverASuSitio(el);
+          if (carpeta) {
+            compRepetirAnimacion(carpeta, "mal");
+            speak("Inténtalo otra vez");
+          }
+        }
+      },
+    });
+  }
+
+  function compAcierto(el, item, carpeta) {
+    var partida = compPartida;
+    el.classList.add("colocado");
+    encogerHacia(el, carpeta);
 
     var badge = carpeta.querySelector(".comp-badge");
     badge.textContent = String(parseInt(badge.textContent, 10) + 1);
@@ -748,6 +777,344 @@
       }, 5000);
     }
   }
+
+  // ---------- ESCUCHA Y HAZ ----------
+  // Juegos de arrastrar en los que la orden llega SOLO por voz (sin nombres
+  // escritos): hay que escuchar para acertar. Motor comun: orden + boton para
+  // repetirla, repeticion automatica si no toca nada, niveles automaticos,
+  // celebracion al acertar y estadisticas para el Area para papas.
+  var EH_SUBIR = 3;          // aciertos seguidos para subir de nivel
+  var EH_BAJAR = 3;          // fallos seguidos en una orden: la siguiente ronda baja de nivel
+  var EH_ESPERA = 8000;      // ms sin tocar nada -> se repite la orden sola
+  var EH_REPETICIONES = 3;   // repeticiones automaticas como maximo (luego espera al nino)
+  var EH_PISTA = 2;          // fallos en la misma orden -> el dibujo/zona correcta se mueve un poco
+  var EH_STATS_KEY = "loganpedia_juegos_stats";
+
+  var EH_JUEGOS = [
+    { id: "mete", titulo: "Mete el…", emoji: "📦", niveles: 3, ronda: meteRonda },
+  ];
+
+  var ehCardsEl = document.getElementById("escucha-cards");
+  var ehStageEl = document.getElementById("eh-stage");
+  var ehFeedbackEl = document.getElementById("eh-feedback");
+  var ehNivelesEl = document.getElementById("eh-niveles");
+  var ehTituloEl = document.getElementById("eh-titulo");
+  var ehRepetirEl = document.getElementById("eh-repetir");
+  var eh = {
+    juego: null, nivel: 0, racha: 0, fallosSeguidos: 0, fallosOrden: 0, bajar: false,
+    orden: "", partida: 0, bloqueado: false, timer: null, repeticiones: 0, ayuda: null,
+  };
+  var ehMazos = {};
+
+  function capitalizar(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+
+  function cargarStatsJuegos() {
+    try { return JSON.parse(localStorage.getItem(EH_STATS_KEY)) || {}; } catch (e) { return {}; }
+  }
+  function registrarJuego(id, ok) {
+    try {
+      var s = cargarStatsJuegos();
+      s[id] = s[id] || { aciertos: 0, fallos: 0 };
+      s[id][ok ? "aciertos" : "fallos"]++;
+      localStorage.setItem(EH_STATS_KEY, JSON.stringify(s));
+    } catch (e) {}
+  }
+
+  function buildEscuchaMenu() {
+    ehCardsEl.innerHTML = "";
+    EH_JUEGOS.forEach(function (j, i) {
+      var btn = document.createElement("button");
+      btn.className = "capitulo-card eh-card";
+      btn.setAttribute("data-go", "escucha");
+      btn.setAttribute("data-juego", j.id);
+      btn.innerHTML =
+        '<span class="capitulo-emoji" aria-hidden="true">' + j.emoji + "</span>" +
+        '<span class="capitulo-num">Juego ' + (i + 1) + "</span>" +
+        '<span class="capitulo-titulo">' + j.titulo + "</span>";
+      ehCardsEl.appendChild(btn);
+    });
+  }
+
+  // Saca n elementos distintos de "lista" con un mazo barajado por juego, para
+  // que vayan rotando todos antes de repetir y no se repitan en rondas seguidas.
+  function ehSacar(clave, lista, n, claveDe) {
+    claveDe = claveDe || function (x) { return x.word; };
+    var m = ehMazos[clave] || (ehMazos[clave] = { mazo: [], ultima: {} });
+    var out = [], usados = {};
+    for (var vuelta = 0; out.length < n && vuelta < 3; vuelta++) {
+      if (!m.mazo.length) m.mazo = shuffle(lista);
+      for (var i = 0; i < m.mazo.length && out.length < n; i++) {
+        var k = claveDe(m.mazo[i]);
+        if (usados[k] || (vuelta < 2 && m.ultima[k])) continue;
+        usados[k] = true;
+        out.push(m.mazo.splice(i, 1)[0]);
+        i--;
+      }
+      if (out.length < n) {
+        m.mazo = shuffle(lista.filter(function (x) { return !usados[claveDe(x)]; }));
+      }
+    }
+    m.ultima = usados;
+    return out;
+  }
+
+  function ehStart(id) {
+    if (!state.content) return;
+    eh.juego = EH_JUEGOS.filter(function (j) { return j.id === id; })[0];
+    if (!eh.juego) return;
+    eh.nivel = 0;
+    eh.racha = 0;
+    eh.fallosSeguidos = 0;
+    eh.bajar = false;
+    ehTituloEl.textContent = eh.juego.emoji + " " + eh.juego.titulo;
+    ehNuevaRonda();
+  }
+
+  function ehNuevaRonda() {
+    eh.partida++;
+    clearTimeout(eh.timer);
+    eh.bloqueado = false;
+    eh.fallosOrden = 0;
+    eh.ayuda = null;
+    eh.orden = "";
+    ehFeedbackEl.textContent = "";
+    ehStageEl.innerHTML = "";
+    ehStageEl.className = "eh-stage eh-" + eh.juego.id;
+    ehPintarNiveles();
+    eh.juego.ronda(eh.nivel);
+  }
+
+  function ehPintarNiveles(sube) {
+    ehNivelesEl.innerHTML = "";
+    for (var i = 0; i < eh.juego.niveles; i++) {
+      var dot = document.createElement("span");
+      dot.className = "dot" + (i <= eh.nivel ? " active" : "") + (sube && i === eh.nivel ? " nuevo" : "");
+      ehNivelesEl.appendChild(dot);
+    }
+  }
+
+  function ehOrden(texto) {
+    eh.orden = texto;
+    eh.repeticiones = 0;
+    ehDecir(texto);
+  }
+  function ehDecir(texto) {
+    speak(texto);
+    ehEsperar(texto);
+  }
+  // Si pasan EH_ESPERA ms (mas lo que tarda en decirse la frase) sin tocar nada,
+  // se repite la orden. Cualquier toque en la pantalla reinicia la cuenta.
+  function ehEsperar(texto) {
+    clearTimeout(eh.timer);
+    var p = eh.partida;
+    eh.timer = setTimeout(function () {
+      if (p !== eh.partida || eh.bloqueado || !eh.orden) return;
+      if (!screens.escucha.classList.contains("active")) return;
+      if (eh.repeticiones >= EH_REPETICIONES) return;
+      eh.repeticiones++;
+      ehDecir(eh.orden);
+    }, EH_ESPERA + (texto ? texto.length * 70 : 0));
+  }
+  function ehActividad() {
+    if (!eh.orden || eh.bloqueado) return;
+    eh.repeticiones = 0;
+    ehEsperar("");
+  }
+  function ehParar() {
+    clearTimeout(eh.timer);
+    eh.partida++;
+  }
+
+  function ehCelebrar() {
+    var fiesta = document.createElement("div");
+    fiesta.className = "eh-fiesta";
+    var emojis = ["⭐", "🎉", "✨", "⭐", "🌟", "🎈", "⭐", "✨"];
+    emojis.forEach(function (e, i) {
+      var s = document.createElement("span");
+      var ang = (i / emojis.length) * Math.PI * 2;
+      s.textContent = e;
+      s.style.setProperty("--dx", Math.round(Math.cos(ang) * 130) + "px");
+      s.style.setProperty("--dy", Math.round(Math.sin(ang) * 110) + "px");
+      fiesta.appendChild(s);
+    });
+    ehStageEl.appendChild(fiesta);
+    setTimeout(function () { if (fiesta.parentNode) fiesta.parentNode.removeChild(fiesta); }, 1400);
+  }
+
+  // Acierto que completa la orden: sonido, celebracion, frase completa y
+  // siguiente ronda (subiendo de nivel tras EH_SUBIR aciertos seguidos).
+  function ehAcierto(frase) {
+    eh.bloqueado = true;
+    clearTimeout(eh.timer);
+    registrarJuego(eh.juego.id, true);
+    eh.racha++;
+    eh.fallosSeguidos = 0;
+    var texto = "¡Muy bien! " + frase;
+    ehFeedbackEl.textContent = texto;
+    ehCelebrar();
+    playSound("acierto.mp3");
+    var p = eh.partida;
+    setTimeout(function () { if (p === eh.partida) speak(texto); }, 650);
+    var sube = false;
+    if (eh.bajar) {
+      if (eh.nivel > 0) eh.nivel--;
+      eh.racha = 0;
+    } else if (eh.racha >= EH_SUBIR && eh.nivel < eh.juego.niveles - 1) {
+      eh.nivel++;
+      eh.racha = 0;
+      sube = true;
+    }
+    eh.bajar = false;
+    setTimeout(function () {
+      if (p !== eh.partida) return;
+      ehNuevaRonda();
+      if (sube) ehPintarNiveles(true);
+    }, 2600 + texto.length * 70);
+  }
+
+  // Acierto parcial (orden doble): sonido + "¡Bien!" y se sigue esperando.
+  function ehAciertoParcial(nuevaOrden) {
+    registrarJuego(eh.juego.id, true);
+    eh.fallosSeguidos = 0;
+    eh.fallosOrden = 0;
+    eh.orden = nuevaOrden;
+    eh.repeticiones = 0;
+    playSound("acierto.mp3");
+    speak("¡Bien!");
+    ehEsperar("¡Bien!");
+  }
+
+  // Fallo: sin penalizacion. El dibujo ya ha vuelto a su sitio; se repite la
+  // orden y, si se atasca, se da una pista.
+  function ehFallo() {
+    registrarJuego(eh.juego.id, false);
+    eh.racha = 0;
+    eh.fallosSeguidos++;
+    eh.fallosOrden++;
+    if (eh.fallosSeguidos >= EH_BAJAR) eh.bajar = true;
+    eh.repeticiones = 0;
+    ehDecir(eh.orden);
+    if (eh.fallosOrden >= EH_PISTA && eh.ayuda) eh.ayuda();
+  }
+
+  function ehDibujo(it, cls) {
+    var el = document.createElement("div");
+    el.className = "eh-obj entra" + (cls ? " " + cls : "");
+    el.setAttribute("role", "button");
+    el.setAttribute("aria-label", "dibujo");
+    el.innerHTML = '<img src="assets/pictos/' + it.file + '" alt="">';
+    el.addEventListener("animationend", function () { el.classList.remove("entra", "pista"); });
+    return el;
+  }
+
+  function puntoDentro(el, x, y) {
+    var r = el.getBoundingClientRect();
+    return x >= r.left && x <= r.right && y >= r.top && y <= r.bottom;
+  }
+
+  // Caja de carton en dos capas (fondo y frente) con lo que se mete en medio:
+  // asi los dibujos asoman por arriba como si estuvieran dentro de verdad.
+  var SVG_CAJA_FONDO =
+    '<svg class="eh-capa" viewBox="0 0 200 170" aria-hidden="true">' +
+    '<polygon points="40,64 54,16 146,16 160,64" fill="#B97A3E" stroke="#7A4B22" stroke-width="3" stroke-linejoin="round"/>' +
+    '<polygon points="24,64 2,26 58,32 66,64" fill="#C8894A" stroke="#7A4B22" stroke-width="3" stroke-linejoin="round"/>' +
+    '<polygon points="134,64 142,32 198,26 176,64" fill="#C8894A" stroke="#7A4B22" stroke-width="3" stroke-linejoin="round"/>' +
+    '<rect x="20" y="54" width="160" height="22" rx="4" fill="#5E3A1C"/>' +
+    "</svg>";
+  var SVG_CAJA_FRENTE =
+    '<svg class="eh-capa eh-capa-frente" viewBox="0 0 200 170" aria-hidden="true">' +
+    '<rect x="16" y="64" width="168" height="100" rx="8" fill="#E2A968" stroke="#7A4B22" stroke-width="3"/>' +
+    '<rect x="88" y="65.5" width="24" height="97" fill="#F3D3A0" opacity="0.75"/>' +
+    '<path d="M24 76 H176" stroke="#C98C4D" stroke-width="3" stroke-linecap="round"/>' +
+    "</svg>";
+  function crearCaja() {
+    var caja = document.createElement("div");
+    caja.className = "eh-caja";
+    caja.innerHTML = SVG_CAJA_FONDO + '<div class="eh-caja-dentro"></div>' + SVG_CAJA_FRENTE;
+    return caja;
+  }
+  function ponerDentro(contenedor, it) {
+    var img = document.createElement("img");
+    img.className = "eh-puesto entra";
+    img.src = "assets/pictos/" + it.file;
+    img.alt = "";
+    contenedor.appendChild(img);
+    return img;
+  }
+
+  // ----- Juego 1: "Mete el..." -----
+  // Varios dibujos SIN nombre y una caja: solo vale el que dice la voz.
+  // Nivel 1: 3 dibujos · Nivel 2: 4 dibujos · Nivel 3: dos ordenes seguidas, en orden.
+  var METE_N = [3, 4, 4];
+  function meteRonda(nivel) {
+    var n = METE_N[nivel];
+    var doble = nivel === 2;
+    var items = ehSacar("mete", state.content.escucha.mete, n);
+    var objetivos = shuffle(items).slice(0, doble ? 2 : 1);
+    var pendientes = objetivos.slice();
+    var els = {};
+
+    var fila = document.createElement("div");
+    fila.className = "eh-fila";
+    fila.style.setProperty("--n", n);
+    var caja = crearCaja();
+    var dentro = caja.querySelector(".eh-caja-dentro");
+
+    items.forEach(function (it) {
+      var slot = document.createElement("div");
+      slot.className = "eh-slot";
+      var el = ehDibujo(it);
+      els[it.word] = el;
+      slot.appendChild(el);
+      fila.appendChild(slot);
+      hacerArrastrable(el, {
+        puede: function () { return !eh.bloqueado; },
+        zonaEn: function (x, y) { return puntoDentro(caja, x, y) ? caja : null; },
+        marcar: function (z) { caja.classList.toggle("encima", !!z); },
+        tap: function () { speak(it.word); },
+        soltar: function (z) {
+          if (!z) { volverASuSitio(el); return; }
+          if (it.word !== pendientes[0].word) {
+            volverASuSitio(el);
+            compRepetirAnimacion(caja, "mal");
+            ehFallo();
+            return;
+          }
+          el.classList.add("colocado");
+          encogerHacia(el, dentro);
+          setTimeout(function () { ponerDentro(dentro, it); }, 250);
+          compRepetirAnimacion(caja, "bien");
+          pendientes.shift();
+          if (pendientes.length) {
+            ehAciertoParcial("Mete " + pendientes[0].frase + " en la caja");
+          } else if (doble) {
+            ehAcierto(capitalizar(objetivos[0].frase) + " y " + objetivos[1].frase + " están en la caja");
+          } else {
+            ehAcierto(capitalizar(it.frase) + " está en la caja");
+          }
+        },
+      });
+    });
+
+    eh.ayuda = function () {
+      if (pendientes.length) compRepetirAnimacion(els[pendientes[0].word], "pista");
+    };
+    ehStageEl.appendChild(fila);
+    ehStageEl.appendChild(caja);
+    ehOrden(doble
+      ? "Mete " + objetivos[0].frase + " y luego " + objetivos[1].frase
+      : "Mete " + objetivos[0].frase + " en la caja");
+  }
+
+  buildEscuchaMenu();
+  screens.escucha.addEventListener("touchstart", ehActividad, { passive: true, capture: true });
+  screens.escucha.addEventListener("mousedown", ehActividad, true);
+  ehRepetirEl.addEventListener("click", function () {
+    if (!eh.orden || eh.bloqueado) return;
+    compRepetirAnimacion(ehRepetirEl, "pulsa");
+    eh.repeticiones = 0;
+    ehDecir(eh.orden);
+  });
 
   // ---------- CONCEPTOS ----------
   var conceptosContentEl = document.getElementById("conceptos-content");
@@ -901,7 +1268,35 @@
   var papasRankingEl = document.getElementById("papas-ranking");
   var papasSinExplorarEl = document.getElementById("papas-sin-explorar");
 
+  var papasJuegosEl = document.getElementById("papas-juegos");
+
+  function renderPapasJuegos() {
+    var stats = cargarStatsJuegos();
+    papasJuegosEl.innerHTML = "";
+    var filas = EH_JUEGOS.filter(function (j) { return stats[j.id]; });
+    if (!filas.length) {
+      var vacio = document.createElement("p");
+      vacio.className = "papas-vacio";
+      vacio.textContent = "Todavía no ha jugado a ningún juego.";
+      papasJuegosEl.appendChild(vacio);
+      return;
+    }
+    filas.forEach(function (j) {
+      var s = stats[j.id];
+      var total = s.aciertos + s.fallos;
+      var pct = total ? Math.round((s.aciertos / total) * 100) : 0;
+      var row = document.createElement("div");
+      row.className = "papas-row papas-row-juego";
+      row.innerHTML =
+        '<span class="papas-row-pos">' + j.emoji + "</span>" +
+        '<span class="papas-row-juego-nombre">' + j.titulo + "</span>" +
+        '<span class="papas-row-veces">✔ ' + s.aciertos + " · ✖ " + s.fallos + " · " + pct + "%</span>";
+      papasJuegosEl.appendChild(row);
+    });
+  }
+
   function renderPapas() {
+    renderPapasJuegos();
     var stats = loadVocabStats();
     var vistas = LETRAS.filter(function (l) { return stats[l] > 0; });
     var sinVer = LETRAS.filter(function (l) { return !stats[l]; });

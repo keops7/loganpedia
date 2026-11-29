@@ -1378,5 +1378,45 @@
         "la sandía"
       ]
     }
-  ]
+  ],
+  "escucha": {
+    "mete": [
+      "el perro",
+      "el gato",
+      "la vaca",
+      "el pato",
+      "el caballo",
+      "el cerdo",
+      "la oveja",
+      "la gallina",
+      "el conejo",
+      "el pez",
+      "el pájaro",
+      "el coche",
+      "el tren",
+      "el avión",
+      "el barco",
+      "la moto",
+      "el autobús",
+      "la bicicleta",
+      "la manzana",
+      "el plátano",
+      "el pan",
+      {
+        "frase": "la galleta",
+        "picto": "galleta de chocolate"
+      },
+      "el huevo",
+      "el helado",
+      "la pelota",
+      "la muñeca",
+      "el osito",
+      "el globo",
+      "el zapato",
+      "la cuchara",
+      "el libro",
+      "la llave",
+      "el vaso"
+    ]
+  }
 }

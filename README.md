@@ -1,17 +1,21 @@
 # LoganPedia
 
-App web para peques de 3 años, en español, con cinco secciones:
+App web para peques de 3 años, en español, con estas secciones:
 
-- **Frases simples** — frases de 2-3 elementos (ej. *"El niño bebe agua"*) mostradas como una pequeña escena animada
-  (CSS, no GIFs de internet: sin problemas de derechos ni de estilo) con sus pictogramas debajo, tocables uno a uno.
+- **Frases simples** — un vídeo real corto con la frase debajo (ej. *"El niño bebe agua"*); al tocar el vídeo se oye la frase.
 - **Vocabulario** — la sección con más contenido de la app, al menos 20 palabras por letra del abecedario
   (menos en K, Q, W, X, Ñ, I, U: el español no tiene 20 palabras reales para niños que empiecen por esas letras),
   en dos niveles de dificultad:
   - **Fácil**: la palabra empieza por la letra elegida.
   - **Difícil**: la letra está dentro de la palabra, no al principio (ej. M → *almohada*).
-- **Frase libre** — banco de pictogramas de vocabulario nuclear (CAA); el niño toca varios para construir su propia frase y la app la lee en voz alta.
 - **¿Qué suena?** — juego de discriminación auditiva: suena un audio real (ladrido, maullido, bocina...) y el niño toca el pictograma correspondiente entre 3 opciones, con avance automático al acertar y sin penalización al fallar.
-- **Conceptos** — pares de opuestos básicos (grande/pequeño, arriba/abajo, dentro/fuera...) en el mismo formato de carrusel que Frases simples.
+- **Conceptos** — pares de opuestos básicos (grande/pequeño, arriba/abajo, dentro/fuera...).
+- **Dobble** — dos tarjetas redondas con un único dibujo en común que hay que encontrar (de 4 a 7 dibujos por tarjeta).
+- **Comprensión** — arrastrar cada dibujo a su carpeta (animales, transportes, comidas...), en rondas de 8.
+- **Escucha y haz** — juegos de arrastrar en los que la orden llega **solo por voz** (ver abajo).
+- **Área para papás** (botón 📊 del inicio) — letras más vistas y aciertos/fallos de cada juego.
+
+La sección *Frase libre* (banco de pictogramas para construir frases) está oculta del menú hasta rediseñarla.
 
 Lee las palabras y frases en voz alta (español de España) con la síntesis de voz del navegador.
 Instalable como app desde Safari (Añadir a pantalla de inicio) y funciona offline una vez cargada.
@@ -76,13 +80,28 @@ Para añadir o cambiar un sonido: descargar el audio, recortarlo a 1-3s con `ffm
 entrada correspondiente en `content/words_source.json` (sección `sonidos`) y volver a ejecutar
 `scripts/fetch_pictos.py`.
 
-## Escena animada de "Frases simples"
+## Escucha y haz
 
-Cada frase tiene una familia de animación (campo `"anim"` en `content/words_source.json`, ej. `sip`, `munch`,
-`sleep`, `read`, `art`, `bounce`, `shine`, `drive`, `wash`, `stir`, `cry`, `hug`, `fall`) definida en `style.css`
-como clases `.anim-*` con `@keyframes` reutilizables, aplicadas al sujeto y al objeto de la frase (los dos
-pictogramas que se muestran grandes en el escenario). Para añadir una frase nueva, basta con elegir la familia
-que mejor encaje con su verbo; si ninguna encaja, se usa `bob` (balanceo suave) por defecto.
+Juegos para trabajar la comprensión de órdenes: los dibujos no llevan el nombre escrito, así que solo se
+aciertan escuchando. Todos comparten el mismo motor (`app.js`, sección *ESCUCHA Y HAZ*):
+
+- Arrastre con Touch Events + ratón (el mismo de Comprensión; Pointer Events fallaba en iOS). Solo se bloquea
+  el gesto sobre el dibujo, el resto de la pantalla sigue pudiendo hacer scroll.
+- Botón grande 👂 para repetir la orden; si pasan ~8 s sin tocar nada, la orden se repite sola (máx. 3 veces).
+- Sin penalización: al fallar el dibujo vuelve a su sitio y se repite la orden; tras 2 fallos seguidos en la
+  misma orden, el dibujo (o la zona) correcto se mueve un poco como pista.
+- Al acertar: sonido (`assets/sounds/acierto.mp3`, generado para la app), estrellas y la frase completa.
+- Dificultad automática: sube de nivel tras 3 aciertos seguidos y baja si falla 3 veces seguidas. Los puntos de
+  abajo indican el nivel.
+- Aciertos y fallos de cada juego se guardan en el navegador (`localStorage`) y se ven en el Área para papás.
+
+Juegos:
+
+1. **Mete el…** — *"Mete el perro en la caja"*: 3-4 dibujos y una caja; solo vale el dibujo nombrado.
+   Nivel 3: dos órdenes seguidas (*"Mete el perro y luego el coche"*), en ese orden.
+
+El contenido de cada juego está en la sección `escucha` de `content/words_source.json` (con artículo:
+`"el perro"`), y `scripts/fetch_pictos.py` le añade los pictogramas.
 
 ## Pendiente
 

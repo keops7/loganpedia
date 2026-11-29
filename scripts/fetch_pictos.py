@@ -94,6 +94,55 @@ def resolve_word(word):
     return entry
 
 
+ARTICULOS = ("el", "la", "los", "las")
+# Claves de un item-diccionario (sin "frase") que son a su vez dibujos: parejas
+# (cosa -> pareja) y "¿Quién lo hace?" (sujeto).
+CLAVES_DIBUJO = ("cosa", "pareja", "sujeto")
+
+
+def item_frase(it, ctx, missing):
+    """'el perro' o {"frase": "el perro", "picto": ..., <extras>} ->
+    {"word": "perro", "frase": "el perro", "file": ..., <extras>}"""
+    if isinstance(it, str):
+        it = {"frase": it}
+    frase = it["frase"]
+    partes = frase.split(" ", 1)
+    word = partes[1] if len(partes) == 2 and partes[0] in ARTICULOS else frase
+    entry = resolve_word(it.get("picto", word))
+    if not entry:
+        missing.append(f"{ctx} -> {frase}")
+        return None
+    out = {"word": word, "frase": frase, "file": entry["file"]}
+    for k, v in it.items():
+        if k not in ("frase", "picto"):
+            out[k] = v
+    return out
+
+
+def procesar_escucha(datos, ctx, missing):
+    """Listas -> items con pictograma; diccionarios -> se recorren; resto tal cual."""
+    if isinstance(datos, list):
+        out = []
+        for it in datos:
+            if isinstance(it, dict) and "frase" not in it:
+                item = dict(it)
+                ok = True
+                for k in CLAVES_DIBUJO:
+                    if k in item:
+                        item[k] = item_frase(item[k], ctx, missing)
+                        ok = ok and item[k] is not None
+                if ok:
+                    out.append(item)
+            else:
+                item = item_frase(it, ctx, missing)
+                if item:
+                    out.append(item)
+        return out
+    if isinstance(datos, dict):
+        return {k: procesar_escucha(v, f"{ctx}/{k}", missing) for k, v in datos.items()}
+    return datos
+
+
 def main():
     with open(SRC, "r", encoding="utf-8") as f:
         source = json.load(f)
@@ -173,19 +222,9 @@ def main():
     for cat in source.get("comprension", []):
         items_out = []
         for it in cat["items"]:
-            if isinstance(it, str):
-                it = {"frase": it}
-            frase = it["frase"]
-            partes = frase.split(" ", 1)
-            word = partes[1] if len(partes) == 2 and partes[0] in ("el", "la", "los", "las") else frase
-            entry = resolve_word(it.get("picto", word))
-            if entry:
-                out = {"word": word, "frase": frase, "file": entry["file"]}
-                if it.get("grupo"):
-                    out["grupo"] = it["grupo"]
+            out = item_frase(it, f"comprension/{cat['id']}", missing)
+            if out:
                 items_out.append(out)
-            else:
-                missing.append(f"comprension/{cat['id']} -> {frase}")
         comprension_out.append({
             "id": cat["id"],
             "titulo": cat["titulo"],
@@ -194,9 +233,15 @@ def main():
             "items": items_out,
         })
 
+    print("=== Escucha y haz ===")
+    escucha_out = {}
+    for juego, datos in source.get("escucha", {}).items():
+        escucha_out[juego] = procesar_escucha(datos, f"escucha/{juego}", missing)
+
     result = {
         "sentences": sentences_out,
         "comprension": comprension_out,
+        "escucha": escucha_out,
         "letters": letters_out,
         "sonidos": {"capitulos": capitulos_out},
         "conceptos": conceptos_out,

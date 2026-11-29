@@ -53,6 +53,10 @@
           <span class="home-card-emoji" aria-hidden="true">🗂️</span>
           <span class="home-card-label">Comprensión</span>
         </button>
+        <button class="home-card card-escucha" data-go="escucha-menu">
+          <span class="home-card-emoji" aria-hidden="true">👂</span>
+          <span class="home-card-label">Escucha y haz</span>
+        </button>
       </div>
     </div>
     <button class="papas-secreto" id="papas-secreto" data-go="papas" aria-label="Área para papás" title="Área para papás">📊</button>
@@ -224,6 +228,34 @@
     </div>
   </section>
 
+  <!-- ESCUCHA Y HAZ: MENU -->
+  <section id="screen-escucha-menu" class="screen">
+    <header class="topbar">
+      <button class="btn-back" data-go="home" aria-label="Volver al inicio">⟵</button>
+      <h2 class="topbar-title">Escucha y haz</h2>
+      <button class="btn-mute mute-toggle" aria-label="Silenciar sonido" aria-pressed="false">🔊</button>
+    </header>
+    <div class="capitulos-wrap">
+      <p class="capitulos-pregunta">Elige un juego</p>
+      <div class="capitulos-cards" id="escucha-cards"></div>
+    </div>
+  </section>
+
+  <!-- ESCUCHA Y HAZ: JUEGO -->
+  <section id="screen-escucha" class="screen">
+    <header class="topbar">
+      <button class="btn-back" data-go="escucha-menu" aria-label="Volver a los juegos">⟵</button>
+      <h2 class="topbar-title" id="eh-titulo">Escucha y haz</h2>
+      <button class="btn-mute mute-toggle" aria-label="Silenciar sonido" aria-pressed="false">🔊</button>
+    </header>
+    <div class="eh-wrap">
+      <button class="eh-repetir" id="eh-repetir" aria-label="Repetir la orden">👂</button>
+      <div class="eh-stage" id="eh-stage"></div>
+      <p class="eh-feedback" id="eh-feedback"></p>
+      <div class="dots eh-niveles" id="eh-niveles"></div>
+    </div>
+  </section>
+
   <!-- AREA PARA PAPAS -->
   <section id="screen-papas" class="screen">
     <header class="topbar">
@@ -233,6 +265,9 @@
     </header>
     <div class="papas-content">
       <p class="papas-resumen" id="papas-resumen"></p>
+
+      <h3 class="papas-subtitulo">Juegos: aciertos y fallos</h3>
+      <div class="papas-ranking" id="papas-juegos"></div>
 
       <h3 class="papas-subtitulo">Letras más visitadas</h3>
       <div class="papas-ranking" id="papas-ranking"></div>
