@@ -1017,6 +1017,88 @@
         "file": "vaso_2610.png"
       }
     ],
+    "apila": [
+      {
+        "word": "león",
+        "frase": "el león",
+        "file": "leon_25187.png"
+      },
+      {
+        "word": "mono",
+        "frase": "el mono",
+        "file": "mono_2477.png"
+      },
+      {
+        "word": "elefante",
+        "frase": "el elefante",
+        "file": "elefante_2372.png"
+      },
+      {
+        "word": "jirafa",
+        "frase": "la jirafa",
+        "file": "jirafa_2437.png"
+      },
+      {
+        "word": "tigre",
+        "frase": "el tigre",
+        "file": "tigre_2590.png"
+      },
+      {
+        "word": "cebra",
+        "frase": "la cebra",
+        "file": "cebra_2324.png"
+      },
+      {
+        "word": "perro",
+        "frase": "el perro",
+        "file": "perro_7202.png"
+      },
+      {
+        "word": "gato",
+        "frase": "el gato",
+        "file": "gato_7114.png"
+      },
+      {
+        "word": "vaca",
+        "frase": "la vaca",
+        "file": "vaca_2609.png"
+      },
+      {
+        "word": "cerdo",
+        "frase": "el cerdo",
+        "file": "cerdo_24972.png"
+      },
+      {
+        "word": "caballo",
+        "frase": "el caballo",
+        "file": "caballo_2294.png"
+      },
+      {
+        "word": "oveja",
+        "frase": "la oveja",
+        "file": "oveja_2489.png"
+      },
+      {
+        "word": "pato",
+        "frase": "el pato",
+        "file": "pato_28479.png"
+      },
+      {
+        "word": "conejo",
+        "frase": "el conejo",
+        "file": "conejo_2351.png"
+      },
+      {
+        "word": "gallina",
+        "frase": "la gallina",
+        "file": "gallina_2403.png"
+      },
+      {
+        "word": "burro",
+        "frase": "el burro",
+        "file": "burro_2291.png"
+      }
+    ],
     "donde": [
       {
         "word": "gato",

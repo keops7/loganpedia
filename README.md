@@ -114,16 +114,21 @@ Juegos:
    Nivel 3: dos órdenes seguidas (*"Mete el perro y luego el coche"*), en ese orden.
 2. **¿Dónde lo pongo?** — *"Pon el gato encima de la mesa"*: un mueble dibujado (mesa, cama o caja) con zonas
    alrededor y un dibujo para mover. Nivel 1: encima/dentro · nivel 2: + debajo · nivel 3: + al lado.
-3. **¿Cuál es?** — pelotas, coches y globos iguales que solo cambian de color (rojo, azul, amarillo, verde)
+3. **Encima y debajo** — sacado de un ejercicio de la logopeda con tarjetas: *"Pon el mono encima del león"*.
+   Los dos son animales que se pueden mover, así que hay que entender cuál se mueve y cuál se queda (el error
+   típico es el contrario, y cuenta como fallo). Se arrastra un animal sobre otro y se quedan apilados.
+   Nivel 1: 2 animales, encima · nivel 2: 3 animales · nivel 3: encima o debajo (en "debajo" también vale
+   poner el otro encima, porque queda igual). La pista mueve el animal que hay que llevar.
+4. **¿Cuál es?** — pelotas, coches y globos iguales que solo cambian de color (rojo, azul, amarillo, verde)
    o de tamaño: *"Mete la pelota roja"*, *"Mete el coche grande"*. Nivel 4: color + tamaño
    (*"Mete la pelota roja pequeña"*). Dibujos propios en SVG para controlar el color exacto.
-4. **¿Para qué sirve?** — la orden no nombra el objeto: *"Mete lo que sirve para beber"*, *"lo que nos
+5. **¿Para qué sirve?** — la orden no nombra el objeto: *"Mete lo que sirve para beber"*, *"lo que nos
    ponemos en los pies"*, *"lo que sirve para dormir"*. 3-4 opciones; los niveles 1-2 usan solo los objetos
    más fáciles (campo `"facil"`), el 3 todos.
-5. **Parejas** — arriba las cosas, abajo sus parejas: *"Lleva el hueso a su pareja"* → perro. Al acertar se
+6. **Parejas** — arriba las cosas, abajo sus parejas: *"Lleva el hueso a su pareja"* → perro. Al acertar se
    dice la relación (*"El perro come el hueso"*). Nivel 1: 2 parejas · 2: 3 · 3: 4. Máximo 2 parejas de
    "animal + comida" por ronda para que no haya dudas (el hueso también lo podría querer el gato).
-6. **¿Quién lo hace?** — *"¿Quién bebe agua?"*: tocar (o arrastrar a la pantalla) al personaje correcto entre
+7. **¿Quién lo hace?** — *"¿Quién bebe agua?"*: tocar (o arrastrar a la pantalla) al personaje correcto entre
    3-4. Los otros personajes de cada pregunta están elegidos a mano para que no puedan hacer esa acción (el
    coche no bebe agua), así se responde entendiendo la pregunta y no recordando. Al acertar se ve el vídeo de
    *Frases simples* con la frase completa.

@@ -886,6 +886,24 @@ html, body {
 .eh-pantalla video { width: 100%; height: 100%; object-fit: cover; display: block; }
 .eh-obj.mal { animation: dobble-shake 0.4s ease-in-out; }
 
+/* "Encima y debajo": cada columna tiene hueco arriba para apilar otro animal,
+   y una franja de cesped como suelo */
+.eh-fila-apila {
+  align-items: end;
+  padding-bottom: 8px;
+  border-bottom: 8px solid #8BD16A;
+  border-radius: 0 0 6px 6px;
+}
+.eh-fila-apila .eh-slot {
+  aspect-ratio: 1 / 2;
+  display: flex;
+  align-items: flex-end;
+  border-radius: 18px;
+  transition: background 0.15s ease;
+}
+.eh-fila-apila .eh-obj { height: 50%; }
+.eh-fila-apila .eh-slot.encima { background: rgba(255, 138, 91, 0.18); }
+
 /* Celebracion breve al acertar */
 .eh-fiesta { position: absolute; left: 50%; top: 45%; width: 0; height: 0; pointer-events: none; z-index: 60; }
 .eh-fiesta span {

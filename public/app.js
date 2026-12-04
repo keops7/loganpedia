@@ -892,6 +892,7 @@
   var EH_JUEGOS = [
     { id: "mete", titulo: "Mete el…", emoji: "📦", niveles: 3, ronda: meteRonda },
     { id: "donde", titulo: "¿Dónde lo pongo?", emoji: "🛏️", niveles: 3, ronda: dondeRonda },
+    { id: "apila", titulo: "Encima y debajo", emoji: "🐒", niveles: 3, ronda: apilaRonda },
     { id: "cual", titulo: "¿Cuál es?", emoji: "🎨", niveles: 4, ronda: cualRonda },
     { id: "sirve", titulo: "¿Para qué sirve?", emoji: "🥄", niveles: 3, ronda: sirveRonda },
     { id: "parejas", titulo: "Parejas", emoji: "🧩", niveles: 3, ronda: parejasRonda },
@@ -1699,6 +1700,104 @@
     ehStageEl.appendChild(pantalla);
     ehStageEl.appendChild(fila);
     ehOrden("¿Quién " + pregunta.accion + "?");
+  }
+
+  // ----- Juego 7: "Encima y debajo" -----
+  // Como el ejercicio de la logopeda con tarjetas: varios animales en fila y la
+  // voz dice "Pon el mono encima del leon". Los dos son animales que se pueden
+  // mover, asi que hay que entender CUAL se mueve y CUAL se queda (el error
+  // tipico es el contrario: el leon encima del mono). Se arrastra un animal
+  // sobre otro y se queda apilado.
+  // Nivel 1: 2 animales, encima · Nivel 2: 3 animales, encima · Nivel 3: 3, encima o debajo.
+  var APILA_N = [2, 3, 3];
+  function deArticulo(frase) {
+    return frase.indexOf("el ") === 0 ? "del " + frase.slice(3) : "de " + frase;
+  }
+  // Lleva el centro de "el" al punto (cx, cy) de la pantalla, con rebote.
+  function llevarCentroA(el, cx, cy) {
+    var r = el.getBoundingClientRect();
+    var m = new DOMMatrix(getComputedStyle(el).transform);
+    var dx = m.m41 + cx - (r.left + r.width / 2);
+    var dy = m.m42 + cy - (r.top + r.height / 2);
+    el.style.transition = "transform 0.45s cubic-bezier(0.3, 1.3, 0.5, 1)";
+    el.style.transform = "translate(" + dx + "px," + dy + "px)";
+  }
+  function apilaRonda(nivel) {
+    var animales = ehSacar("apila", state.content.escucha.apila, APILA_N[nivel]);
+    var par = shuffle(animales).slice(0, 2);
+    var mover = par[0], fijo = par[1];
+    var rel = nivel === 2 && Math.random() < 0.5 ? "debajo" : "encima";
+    // Como queda al final: quien arriba y quien abajo.
+    var arriba = rel === "encima" ? mover : fijo;
+    var abajo = rel === "encima" ? fijo : mover;
+    var els = [], slots = [];
+
+    var fila = document.createElement("div");
+    fila.className = "eh-fila eh-fila-apila";
+    fila.style.setProperty("--n", animales.length);
+    animales.forEach(function (it) {
+      var slot = document.createElement("div");
+      slot.className = "eh-slot";
+      var el = ehDibujo(it);
+      slot.appendChild(el);
+      fila.appendChild(slot);
+      els.push(el);
+      slots.push(slot);
+    });
+    function elDe(it) { return els[animales.indexOf(it)]; }
+
+    els.forEach(function (el, i) {
+      var it = animales[i];
+      hacerArrastrable(el, {
+        puede: function () { return !eh.bloqueado; },
+        // Vale soltarlo en cualquier parte de la columna del otro animal
+        // (el animal o el hueco de encima).
+        zonaEn: function (x, y) {
+          for (var j = 0; j < slots.length; j++) {
+            if (j !== i && puntoDentro(slots[j], x, y)) return slots[j];
+          }
+          return null;
+        },
+        marcar: function (z) { slots.forEach(function (s) { s.classList.toggle("encima", s === z); }); },
+        tap: function () { compRepetirAnimacion(el, "toque"); },
+        soltar: function (z) {
+          if (!z) { volverASuSitio(el); return; }
+          var otro = animales[slots.indexOf(z)];
+          // Vale llevar el animal que dice la voz al otro. En "debajo" tambien
+          // vale lo equivalente (poner el otro encima): queda igual.
+          var bien = (it === mover && otro === fijo) ||
+            (rel === "debajo" && it === fijo && otro === mover);
+          if (!bien) {
+            volverASuSitio(el);
+            compRepetirAnimacion(elDe(otro), "mal");
+            ehFallo();
+            return;
+          }
+          var elArriba = elDe(arriba), elAbajo = elDe(abajo);
+          var subir = 0.86;
+          if (el === elArriba) {
+            // Lo ha puesto encima: se queda justo sobre el otro.
+            var rb = elAbajo.getBoundingClientRect();
+            llevarCentroA(elArriba, rb.left + rb.width / 2, rb.top + rb.height / 2 - rb.height * subir);
+          } else {
+            // Ha llevado el de abajo: el otro sube y este ocupa su sitio.
+            var ra = elArriba.getBoundingClientRect();
+            llevarCentroA(elArriba, ra.left + ra.width / 2, ra.top + ra.height / 2 - ra.height * subir);
+            llevarCentroA(elAbajo, ra.left + ra.width / 2, ra.top + ra.height / 2);
+          }
+          elArriba.style.zIndex = "3";
+          elAbajo.style.zIndex = "2";
+          elArriba.classList.add("colocado");
+          elAbajo.classList.add("colocado");
+          ehAcierto(capitalizar(mover.frase) + " está " + rel + " " + deArticulo(fijo.frase));
+        },
+      });
+    });
+
+    // Pista: se mueve el animal que hay que llevar (lo que mas le cuesta).
+    eh.ayuda = function () { compRepetirAnimacion(elDe(mover), "pista"); };
+    ehStageEl.appendChild(fila);
+    ehOrden("Pon " + mover.frase + " " + rel + " " + deArticulo(fijo.frase));
   }
 
   buildEscuchaMenu();

@@ -1503,6 +1503,24 @@
       "la llave",
       "el vaso"
     ],
+    "apila": [
+      "el león",
+      "el mono",
+      "el elefante",
+      "la jirafa",
+      "el tigre",
+      "la cebra",
+      "el perro",
+      "el gato",
+      "la vaca",
+      "el cerdo",
+      "el caballo",
+      "la oveja",
+      "el pato",
+      "el conejo",
+      "la gallina",
+      "el burro"
+    ],
     "donde": [
       "el gato",
       "el perro",
