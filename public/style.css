@@ -55,10 +55,11 @@ html, body {
 /* ---------- HOME ---------- */
 #screen-home {
   align-items: center;
-  justify-content: center;
   background: radial-gradient(circle at 30% 20%, #FFE1B3 0%, var(--bg) 55%);
 }
-.home-wrap { text-align: center; padding: 24px; width: 100%; max-width: 900px; }
+/* margin:auto centra en vertical sin cortar el logo cuando no cabe (con
+   justify-content:center la parte de arriba quedaba fuera y sin scroll). */
+.home-wrap { text-align: center; padding: 24px; width: 100%; max-width: 900px; margin: auto 0; }
 .logo {
   font-weight: 800;
   font-size: clamp(48px, 9vw, 96px);
@@ -108,6 +109,51 @@ html, body {
 .card-comprension { background: linear-gradient(160deg, var(--morado), var(--morado-oscuro)); }
 .card-escucha { background: linear-gradient(160deg, var(--coral), var(--coral-oscuro)); }
 .home-card-emoji { font-size: 64px; }
+.home-card[hidden] { display: none !important; }
+
+/* Selector de edad (Desde 2 años / Desde 3 años) */
+.tagline { margin-bottom: 20px; }
+.edad-selector {
+  display: inline-flex;
+  gap: 6px;
+  padding: 6px;
+  margin-bottom: 28px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.06);
+  max-width: 100%;
+}
+.edad-btn {
+  border: none;
+  border-radius: 999px;
+  padding: 10px 20px;
+  font-family: var(--font);
+  font-weight: 800;
+  font-size: clamp(16px, 2.6vw, 22px);
+  color: rgba(46, 42, 38, 0.55);
+  background: transparent;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.edad-btn.active { color: white; box-shadow: 0 4px 0 rgba(0,0,0,0.12); }
+.edad-2.active { background: linear-gradient(160deg, var(--verde), var(--verde-oscuro)); }
+.edad-3.active { background: linear-gradient(160deg, var(--coral), var(--coral-oscuro)); }
+
+/* Movil: tarjetas de dos en dos para que cada grupo quepa casi sin scroll */
+@media (max-width: 600px) {
+  .home-wrap { padding: 16px; }
+  .home-cards { gap: 14px; }
+  .home-card {
+    min-width: 0;
+    flex: 1 1 calc(50% - 7px);
+    max-width: calc(50% - 7px);
+    padding: 26px 10px;
+    gap: 10px;
+    font-size: 19px;
+  }
+  .home-card-emoji { font-size: 50px; }
+  .edad-btn { padding: 10px 14px; }
+}
 
 .papas-secreto {
   position: absolute;

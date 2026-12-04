@@ -28,34 +28,45 @@
         <span class="logo-logan">Logan</span><span class="logo-pedia">Pedia</span>
       </h1>
       <p class="tagline">¡Aprende jugando!</p>
-      <div class="home-cards">
-        <button class="home-card card-frases" data-go="frases">
-          <span class="home-card-emoji" aria-hidden="true">💬</span>
-          <span class="home-card-label">Frases simples</span>
+      <!-- Division por edades: el adulto elige y se recuerda en el dispositivo -->
+      <div class="edad-selector" role="group" aria-label="Edad">
+        <button class="edad-btn edad-2" data-edad="2" aria-pressed="false">
+          <span aria-hidden="true">🐣</span> Desde 2 años
         </button>
-        <button class="home-card card-vocab" data-go="vocab-dificultad">
+        <button class="edad-btn edad-3" data-edad="3" aria-pressed="false">
+          <span aria-hidden="true">🦁</span> Desde 3 años
+        </button>
+      </div>
+      <div class="home-cards">
+        <!-- Desde 2 años: mirar, escuchar y nombrar -->
+        <button class="home-card card-vocab" data-go="vocab-dificultad" data-edad="2">
           <span class="home-card-emoji" aria-hidden="true">🔤</span>
           <span class="home-card-label">Vocabulario</span>
         </button>
-        <button class="home-card card-sonidos" data-go="sonidos-capitulos">
+        <button class="home-card card-frases" data-go="frases" data-edad="2">
+          <span class="home-card-emoji" aria-hidden="true">💬</span>
+          <span class="home-card-label">Frases simples</span>
+        </button>
+        <button class="home-card card-sonidos" data-go="sonidos-capitulos" data-edad="2">
           <span class="home-card-emoji" aria-hidden="true">🎧</span>
           <span class="home-card-label">¿Qué suena?</span>
         </button>
-        <button class="home-card card-conceptos" data-go="conceptos">
+        <button class="home-card card-conceptos" data-go="conceptos" data-edad="2">
           <span class="home-card-emoji" aria-hidden="true">🆚</span>
           <span class="home-card-label">Conceptos</span>
         </button>
-        <button class="home-card card-dobble" data-go="dobble">
-          <span class="home-card-emoji" aria-hidden="true">🔍</span>
-          <span class="home-card-label">Dobble</span>
+        <!-- Desde 3 años: entender ordenes, clasificar y buscar -->
+        <button class="home-card card-escucha" data-go="escucha-menu" data-edad="3">
+          <span class="home-card-emoji" aria-hidden="true">👂</span>
+          <span class="home-card-label">Escucha y haz</span>
         </button>
-        <button class="home-card card-comprension" data-go="comprension">
+        <button class="home-card card-comprension" data-go="comprension" data-edad="3">
           <span class="home-card-emoji" aria-hidden="true">🗂️</span>
           <span class="home-card-label">Comprensión</span>
         </button>
-        <button class="home-card card-escucha" data-go="escucha-menu">
-          <span class="home-card-emoji" aria-hidden="true">👂</span>
-          <span class="home-card-label">Escucha y haz</span>
+        <button class="home-card card-dobble" data-go="dobble" data-edad="3">
+          <span class="home-card-emoji" aria-hidden="true">🔍</span>
+          <span class="home-card-label">Dobble</span>
         </button>
       </div>
     </div>

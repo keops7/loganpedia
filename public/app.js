@@ -65,6 +65,35 @@
     }
   });
 
+  // ---------- EDAD (inicio) ----------
+  // El inicio se divide en dos grupos: "Desde 2 años" (mirar, escuchar y
+  // nombrar) y "Desde 3 años" (entender ordenes, clasificar, buscar). Solo se
+  // ven las tarjetas del grupo elegido; la eleccion se recuerda.
+  var EDAD_KEY = "loganpedia_edad";
+  var edadBtns = document.querySelectorAll(".edad-btn");
+  function aplicarEdad(edad) {
+    document.querySelectorAll(".home-card[data-edad]").forEach(function (c) {
+      c.hidden = c.getAttribute("data-edad") !== edad;
+    });
+    edadBtns.forEach(function (b) {
+      var activo = b.getAttribute("data-edad") === edad;
+      b.classList.toggle("active", activo);
+      b.setAttribute("aria-pressed", activo ? "true" : "false");
+    });
+  }
+  edadBtns.forEach(function (b) {
+    b.addEventListener("click", function () {
+      var edad = b.getAttribute("data-edad");
+      try { localStorage.setItem(EDAD_KEY, edad); } catch (e) {}
+      aplicarEdad(edad);
+    });
+  });
+  (function () {
+    var edad = "3";
+    try { edad = localStorage.getItem(EDAD_KEY) || "3"; } catch (e) {}
+    aplicarEdad(edad === "2" ? "2" : "3");
+  })();
+
   // ---------- VOZ ----------
   var spanishVoice = null;
   function pickVoice() {
@@ -93,15 +122,28 @@
     window.speechSynthesis.onvoiceschanged = pickVoice;
   }
 
-  function speak(text) {
-    if (!("speechSynthesis" in window)) return;
+  // alTerminar (opcional) se llama una sola vez cuando la voz acaba (o falla, o
+  // se corta, o no hay voz). La referencia en utterActual evita que Chrome
+  // recoja el objeto antes de tiempo y no lance nunca el "end".
+  var utterActual = null;
+  function speak(text, alTerminar) {
+    var hecho = false;
+    function fin() {
+      if (hecho || !alTerminar) return;
+      hecho = true;
+      alTerminar();
+    }
+    if (!("speechSynthesis" in window)) { setTimeout(fin, 0); return; }
     window.speechSynthesis.cancel();
-    if (state.muted) return;
+    if (state.muted) { setTimeout(fin, 0); return; }
     var utter = new SpeechSynthesisUtterance(text);
     utter.lang = "es-ES";
     if (spanishVoice) utter.voice = spanishVoice;
     utter.rate = 0.85;
     utter.pitch = 1.15;
+    utter.onend = fin;
+    utter.onerror = fin;
+    utterActual = utter;
     window.speechSynthesis.speak(utter);
   }
 
@@ -844,6 +886,8 @@
   var EH_REPETICIONES = 3;   // repeticiones automaticas como maximo (luego espera al nino)
   var EH_PISTA = 2;          // fallos en la misma orden -> el dibujo/zona correcta se mueve un poco
   var EH_STATS_KEY = "loganpedia_juegos_stats";
+  var EH_VOZ_TRAS_SONIDO = 350; // ms entre el sonido de acierto y la frase
+  var EH_PAUSA_TRAS_FRASE = 500; // ms entre que acaba la frase y sale lo siguiente (max. 1 s, se desespera)
 
   var EH_JUEGOS = [
     { id: "mete", titulo: "Mete el…", emoji: "📦", niveles: 3, ronda: meteRonda },
@@ -1014,7 +1058,6 @@
     ehCelebrar();
     playSound("acierto.mp3");
     var p = eh.partida;
-    setTimeout(function () { if (p === eh.partida) speak(texto); }, 650);
     var sube = false;
     if (eh.bajar) {
       if (eh.nivel > 0) eh.nivel--;
@@ -1025,11 +1068,32 @@
       sube = true;
     }
     eh.bajar = false;
-    setTimeout(function () {
-      if (p !== eh.partida) return;
+    ehDecirYSeguir(texto, p, function () {
       ehNuevaRonda();
       if (sube) ehPintarNiveles(true);
-    }, 2600 + texto.length * 70);
+    });
+  }
+
+  // Dice la frase de acierto justo despues del sonido y, en cuanto la voz
+  // termina, espera EH_PAUSA_TRAS_FRASE y sigue. Antes se esperaba un tiempo
+  // fijo largo y el nino perdia el foco. Si la voz no avisa de que ha acabado
+  // (pasa en algun navegador), un temporizador de reserva sigue igualmente.
+  function ehDecirYSeguir(texto, p, siguiente) {
+    var hecho = false;
+    // Minimo por si el "end" llega antes de tiempo (Safari a veces lo lanza al
+    // instante tras un cancel): asi la orden nueva no pisa el "¡Muy bien!".
+    var minimo = Date.now() + (state.muted ? 900 : EH_VOZ_TRAS_SONIDO + texto.length * 45);
+    function seguir() {
+      if (hecho) return;
+      hecho = true;
+      clearTimeout(reserva);
+      var espera = Math.max(EH_PAUSA_TRAS_FRASE, minimo - Date.now());
+      setTimeout(function () { if (p === eh.partida) siguiente(); }, espera);
+    }
+    var reserva = setTimeout(seguir, EH_VOZ_TRAS_SONIDO + 1200 + texto.length * 75);
+    setTimeout(function () {
+      if (p === eh.partida) speak(texto, seguir);
+    }, EH_VOZ_TRAS_SONIDO);
   }
 
   // Acierto parcial (orden doble): sonido + "¡Bien!" y se sigue esperando.
@@ -1056,14 +1120,12 @@
     ehFeedbackEl.textContent = texto;
     playSound("acierto.mp3");
     var p = eh.partida;
-    setTimeout(function () { if (p === eh.partida) speak(texto); }, 650);
-    setTimeout(function () {
-      if (p !== eh.partida) return;
+    ehDecirYSeguir(texto, p, function () {
       eh.bloqueado = false;
       eh.fallosOrden = 0;
       ehFeedbackEl.textContent = "";
       ehOrden(siguienteOrden);
-    }, 1400 + texto.length * 75);
+    });
   }
 
   // Fallo: sin penalizacion. El dibujo ya ha vuelto a su sitio; se repite la

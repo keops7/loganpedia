@@ -1,6 +1,12 @@
 # LoganPedia
 
-App web para peques de 3 años, en español, con estas secciones:
+App web para peques de 2 y 3 años, en español. El inicio tiene un selector de edad (se recuerda en el
+dispositivo) que divide las secciones en dos grupos:
+
+- **Desde 2 años** (mirar, escuchar y nombrar): Vocabulario, Frases simples, ¿Qué suena? y Conceptos.
+- **Desde 3 años** (entender órdenes, clasificar y buscar): Escucha y haz, Comprensión y Dobble.
+
+Secciones:
 
 - **Frases simples** — un vídeo real corto con la frase debajo (ej. *"El niño bebe agua"*); al tocar el vídeo se oye la frase.
 - **Vocabulario** — la sección con más contenido de la app, al menos 20 palabras por letra del abecedario
@@ -96,6 +102,8 @@ aciertan escuchando. Todos comparten el mismo motor (`app.js`, sección *ESCUCHA
 - Sin penalización: al fallar el dibujo vuelve a su sitio y se repite la orden; tras 2 fallos seguidos en la
   misma orden, el dibujo (o la zona) correcto se mueve un poco como pista.
 - Al acertar: sonido (`assets/sounds/acierto.mp3`, generado para la app), estrellas y la frase completa.
+  La siguiente orden sale medio segundo después de que la voz termine la frase (antes había una espera fija
+  más larga y el niño perdía el foco).
 - Dificultad automática: sube de nivel tras 3 aciertos seguidos y baja si falla 3 veces seguidas. Los puntos de
   abajo indican el nivel.
 - Aciertos y fallos de cada juego se guardan en el navegador (`localStorage`) y se ven en el Área para papás.
